@@ -70,9 +70,9 @@
             border-color: var(--apple-accent);
         }
         .glass-card {
-            backdrop-filter: blur(26px) saturate(170%);
-            -webkit-backdrop-filter: blur(26px) saturate(170%);
-            box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(26px) saturate(175%);
+            -webkit-backdrop-filter: blur(26px) saturate(175%);
+            box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.62);
         }
         .dark .glass-card {
             box-shadow: 0 16px 42px -14px rgba(0, 0, 0, 0.58), inset 0 1px 0 0 rgba(255, 255, 255, 0.10);
@@ -86,8 +86,8 @@
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.30); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
 
         @keyframes toast-in {
             from { opacity: 0; transform: translate(-50%, 16px) scale(0.96); }
@@ -113,12 +113,12 @@
     <div class="relative z-10 w-full max-w-[1800px] mx-auto px-4 md:px-8 py-4 sm:py-6 flex flex-col gap-5 sm:gap-6 min-h-[100dvh]">
 
         <!-- ================================================================
-             1. BARRA SUPERIOR (Desktop + Móvil)
+             1. BARRA SUPERIOR (visionOS / macOS)
         ================================================================ -->
         <header class="w-full flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2.5 sm:gap-3">
             <!-- Izquierda: Saludo + Controles rápidos móviles -->
             <div class="flex items-center justify-between gap-2">
-                <div class="glass-card bg-white/70 dark:bg-white/[0.08] border border-white/60 dark:border-white/[0.12] px-4 py-2 rounded-full flex items-center gap-2 min-w-0">
+                <div class="glass-card bg-white/75 dark:bg-white/[0.08] border border-white/60 dark:border-white/[0.12] px-4 py-2 rounded-full flex items-center gap-2 min-w-0">
                     <span class="w-2 h-2 rounded-full bg-[#30D158] animate-pulse shrink-0"></span>
                     <span id="greeting-text" class="text-xs sm:text-sm font-medium text-slate-600 dark:text-white/75 shrink-0">Hola,</span>
                     <button id="edit-name-btn" type="button" class="text-xs sm:text-sm font-semibold accent-text hover:opacity-80 flex items-center gap-1 group truncate" title="Cambiar nombre">
@@ -127,8 +127,8 @@
                     </button>
                 </div>
 
-                <!-- Controles icono en móvil -->
-                <div class="glass-card bg-white/70 dark:bg-white/[0.08] border border-white/60 dark:border-white/[0.12] p-1 rounded-full flex sm:hidden items-center gap-0.5 shrink-0">
+                <!-- Controles ícono en móvil -->
+                <div class="glass-card bg-white/75 dark:bg-white/[0.08] border border-white/60 dark:border-white/[0.12] p-1 rounded-full flex sm:hidden items-center gap-0.5 shrink-0">
                     <button id="zen-toggle-mobile" type="button" class="p-2 rounded-full text-slate-700 dark:text-white/80 active:bg-black/10 dark:active:bg-white/15 transition" title="Modo Zen"></button>
                     <button id="wallpaper-btn-mobile" type="button" class="p-2 rounded-full text-slate-700 dark:text-white/80 active:bg-black/10 dark:active:bg-white/15 transition" title="Fondos y tema"></button>
                     <button id="theme-toggle-mobile" type="button" class="p-2 rounded-full text-slate-700 dark:text-white/80 active:bg-black/10 dark:active:bg-white/15 transition" title="Claro / Oscuro"></button>
@@ -138,7 +138,7 @@
             <!-- Derecha: Nube + Puente + Dólar + Clima + Controles PC -->
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 sm:ml-auto">
                 <!-- Estado Nube Firestore -->
-                <button id="cloud-sync-btn" type="button" class="glass-card bg-white/70 dark:bg-white/[0.08] border border-white/60 dark:border-white/[0.12] px-3.5 py-2 rounded-full flex items-center gap-2 text-xs sm:text-sm hover:scale-[1.02] active:scale-95 transition shrink-0" title="Sincronización en la nube (Firestore)">
+                <button id="cloud-sync-btn" type="button" class="glass-card bg-white/75 dark:bg-white/[0.08] border border-white/60 dark:border-white/[0.12] px-3.5 py-2 rounded-full flex items-center gap-2 text-xs sm:text-sm hover:scale-[1.02] active:scale-95 transition shrink-0" title="Sincronización en la nube (Firestore)">
                     <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                     <span id="cloud-status-icon" class="text-[#007AFF] dark:text-[#0A84FF] flex items-center"></span>
                     <span id="cloud-status-text" class="font-medium text-slate-700 dark:text-white/85 whitespace-nowrap">Conectando...</span>
@@ -152,21 +152,21 @@
                 </button>
 
                 <!-- Dólar Blue en vivo -->
-                <button id="dolar-btn" type="button" class="glass-card bg-white/70 dark:bg-white/[0.08] border border-white/60 dark:border-white/[0.12] px-3.5 py-2 rounded-full flex items-center gap-1.5 text-xs sm:text-sm hover:scale-[1.02] active:scale-95 transition shrink-0" title="Cotizaciones y conversor USD ↔ ARS">
+                <button id="dolar-btn" type="button" class="glass-card bg-white/75 dark:bg-white/[0.08] border border-white/60 dark:border-white/[0.12] px-3.5 py-2 rounded-full flex items-center gap-1.5 text-xs sm:text-sm hover:scale-[1.02] active:scale-95 transition shrink-0" title="Cotizaciones y conversor USD ↔ ARS">
                     <span class="w-4 h-4 rounded-full bg-[#30D158]/20 text-[#30D158] flex items-center justify-center font-bold text-[10px]">$</span>
                     <span class="text-slate-500 dark:text-white/60 font-medium">Blue</span>
                     <span id="dolar-rate" class="font-semibold text-slate-900 dark:text-white tabular-nums">$---</span>
                 </button>
 
                 <!-- Clima en vivo -->
-                <button id="weather-btn" type="button" class="glass-card bg-white/70 dark:bg-white/[0.08] border border-white/60 dark:border-white/[0.12] px-3.5 py-2 rounded-full flex items-center gap-1.5 text-xs sm:text-sm hover:scale-[1.02] active:scale-95 transition shrink-0" title="Clima actual (clic para cambiar ciudad)">
+                <button id="weather-btn" type="button" class="glass-card bg-white/75 dark:bg-white/[0.08] border border-white/60 dark:border-white/[0.12] px-3.5 py-2 rounded-full flex items-center gap-1.5 text-xs sm:text-sm hover:scale-[1.02] active:scale-95 transition shrink-0" title="Clima actual (clic para cambiar ciudad)">
                     <span id="weather-icon" class="text-[#FF9F0A] flex items-center"></span>
                     <span id="weather-temp" class="font-semibold tabular-nums">--°C</span>
                     <span id="weather-city" class="text-slate-500 dark:text-white/60 font-medium whitespace-nowrap">Buenos Aires</span>
                 </button>
 
-                <!-- Controles icono en PC -->
-                <div class="glass-card bg-white/70 dark:bg-white/[0.08] border border-white/60 dark:border-white/[0.12] p-1 rounded-full hidden sm:flex items-center gap-0.5 shrink-0">
+                <!-- Controles ícono en PC -->
+                <div class="glass-card bg-white/75 dark:bg-white/[0.08] border border-white/60 dark:border-white/[0.12] p-1 rounded-full hidden sm:flex items-center gap-0.5 shrink-0">
                     <button id="zen-toggle" type="button" class="p-2 rounded-full text-slate-700 dark:text-white/80 hover:bg-black/5 dark:hover:bg-white/10 transition" title="Modo Zen (ocultar/mostrar ventas)"></button>
                     <button id="wallpaper-btn" type="button" class="p-2 rounded-full text-slate-700 dark:text-white/80 hover:bg-black/5 dark:hover:bg-white/10 transition" title="Fondos y color de acento"></button>
                     <button id="theme-toggle" type="button" class="p-2 rounded-full text-slate-700 dark:text-white/80 hover:bg-black/5 dark:hover:bg-white/10 transition" title="Tema claro / oscuro"></button>
@@ -205,7 +205,7 @@
                         autocomplete="off"
                         autocorrect="off"
                         autocapitalize="none"
-                        placeholder="Buscar, ir a un sitio o calcular (ej: 30373650 * 1.1%, !yt, !w, !m)..."
+                        placeholder="Buscar, URL, !yt !w !m, 30373650 * 1.1% * 80% o 8500 usd..."
                         class="w-full bg-transparent px-3 py-3 sm:py-3.5 text-base sm:text-[15px] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-white/45 focus:outline-none"
                     >
                     <div class="relative flex items-center pr-2.5 shrink-0">
@@ -221,9 +221,9 @@
                     <button type="submit" class="hidden" aria-label="Buscar"></button>
                 </form>
 
-                <!-- Dropdown instantáneo Spotlight -->
-                <div id="search-helper" class="hidden mt-2 px-4 py-2.5 rounded-2xl glass-card bg-white/95 dark:bg-[#1C1C1E]/95 border border-[#007AFF]/35 text-xs sm:text-sm items-center justify-between gap-3">
-                    <span id="search-helper-text" class="font-semibold text-[#007AFF] dark:text-[#5AC8FA] tabular-nums truncate"></span>
+                <!-- Dropdown instantáneo Spotlight (Cálculo / Conversión / Bang) -->
+                <div id="search-helper" class="hidden mt-2 px-4 py-2.5 rounded-2xl glass-card bg-white/95 dark:bg-[#1C1C1E]/95 border border-[#007AFF]/35 text-xs sm:text-sm items-center justify-between gap-3 text-left">
+                    <span id="search-helper-text" class="font-semibold text-[#007AFF] dark:text-[#5AC8FA] tabular-nums break-words"></span>
                     <button id="search-helper-copy" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#007AFF] text-white hover:opacity-90 active:scale-95 transition shrink-0">Copiar</button>
                 </div>
             </div>
@@ -234,89 +234,93 @@
         ================================================================ -->
         <main id="sales-module" class="w-full flex flex-col gap-4 sm:gap-5 flex-1">
 
-            <!-- A. KPIs (4 columnas en PC, 2x2 en celular — excluye Caídas) -->
+            <!-- A. 4 KPIs LIMPIOS (Sin Volumen de autos ni Total de suscripciones) -->
             <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                <div class="glass-card bg-white/75 dark:bg-[#1C1C1E]/80 border border-white/70 dark:border-white/[0.12] rounded-[28px] p-4 sm:p-5 flex flex-col justify-between gap-1.5">
+                <!-- 1. Operaciones / Puntos -->
+                <div class="glass-card bg-white/80 dark:bg-[#1C1C1E]/82 border border-white/70 dark:border-white/[0.12] rounded-[28px] p-4 sm:p-5 flex flex-col justify-between gap-1.5">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-slate-500 dark:text-white/60">Ventas Activas</span>
+                        <span class="text-xs font-semibold text-slate-500 dark:text-white/60">Operaciones / Puntos</span>
                         <span class="w-2.5 h-2.5 rounded-full accent-bg"></span>
                     </div>
                     <div>
                         <div id="kpi-points" class="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-slate-900 dark:text-white">0</div>
-                        <p id="kpi-ops-count" class="text-[11px] sm:text-xs text-slate-500 dark:text-white/55 mt-0.5 tabular-nums truncate">0 operaciones activas</p>
+                        <p id="kpi-ops-count" class="text-[11px] sm:text-xs text-slate-500 dark:text-white/55 mt-0.5 tabular-nums truncate">0 registros</p>
                     </div>
                 </div>
 
-                <div class="glass-card bg-white/75 dark:bg-[#1C1C1E]/80 border border-white/70 dark:border-white/[0.12] rounded-[28px] p-4 sm:p-5 flex flex-col justify-between gap-1.5">
+                <!-- 2. Señado -->
+                <div class="glass-card bg-white/80 dark:bg-[#1C1C1E]/82 border border-[#FF9F0A]/30 dark:border-[#FF9F0A]/25 rounded-[28px] p-4 sm:p-5 flex flex-col justify-between gap-1.5">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-slate-500 dark:text-white/60">Volumen Valor Autos</span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#5E5CE6]"></span>
-                    </div>
-                    <div>
-                        <div id="kpi-valor-autos" class="text-xl sm:text-2xl lg:text-[1.7rem] font-bold tracking-tight tabular-nums text-slate-900 dark:text-white truncate">$ 0</div>
-                        <p id="kpi-valor-avg" class="text-[11px] sm:text-xs text-slate-500 dark:text-white/55 mt-0.5 tabular-nums truncate">Promedio: $ 0</p>
-                    </div>
-                </div>
-
-                <div class="glass-card bg-white/75 dark:bg-[#1C1C1E]/80 border border-[#FF9F0A]/30 dark:border-[#FF9F0A]/25 rounded-[28px] p-4 sm:p-5 flex flex-col justify-between gap-1.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-[#C97800] dark:text-[#FF9F0A]">Total Suscripciones</span>
+                        <span class="text-xs font-semibold text-[#C97800] dark:text-[#FFD60A]">Señado</span>
                         <span class="w-2.5 h-2.5 rounded-full bg-[#FF9F0A]"></span>
                     </div>
                     <div>
-                        <div id="kpi-suscripciones" class="text-xl sm:text-2xl lg:text-[1.7rem] font-bold tracking-tight tabular-nums text-[#C97800] dark:text-[#FF9F0A] truncate">$ 0</div>
-                        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-white/55 mt-0.5 truncate">Pago de suscripción</p>
+                        <div id="kpi-senado-count" class="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-[#C97800] dark:text-[#FFD60A]">0</div>
+                        <p id="kpi-senado-com" class="text-[11px] sm:text-xs text-slate-500 dark:text-white/60 mt-0.5 tabular-nums truncate">Comisión est.: $ 0,00</p>
                     </div>
                 </div>
 
-                <div class="glass-card bg-white/75 dark:bg-[#1C1C1E]/80 border border-[#30D158]/30 dark:border-[#30D158]/25 rounded-[28px] p-4 sm:p-5 flex flex-col justify-between gap-1.5">
+                <!-- 3. Venta -->
+                <div class="glass-card bg-white/80 dark:bg-[#1C1C1E]/82 border border-[#30D158]/30 dark:border-[#30D158]/25 rounded-[28px] p-4 sm:p-5 flex flex-col justify-between gap-1.5">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-[#1E8E3E] dark:text-[#30D158]">Comisión Total (1,1%)</span>
+                        <span class="text-xs font-semibold text-[#1E8E3E] dark:text-[#30D158]">Venta</span>
                         <span class="w-2.5 h-2.5 rounded-full bg-[#30D158]"></span>
                     </div>
                     <div>
-                        <div id="kpi-comision" class="text-xl sm:text-2xl lg:text-[1.7rem] font-bold tracking-tight tabular-nums text-[#1E8E3E] dark:text-[#30D158] truncate">$ 0,00</div>
-                        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-white/55 mt-0.5 truncate">Sobre ventas activas</p>
+                        <div id="kpi-venta-count" class="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-[#1E8E3E] dark:text-[#30D158]">0</div>
+                        <p id="kpi-venta-com" class="text-[11px] sm:text-xs text-slate-500 dark:text-white/60 mt-0.5 tabular-nums truncate">Comisión: $ 0,00</p>
+                    </div>
+                </div>
+
+                <!-- 4. Comisión Total -->
+                <div class="glass-card bg-white/80 dark:bg-[#1C1C1E]/82 border border-[#0A84FF]/30 dark:border-[#0A84FF]/28 rounded-[28px] p-4 sm:p-5 flex flex-col justify-between gap-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-[#007AFF] dark:text-[#5AC8FA]">Comisión Total</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#0A84FF]"></span>
+                    </div>
+                    <div>
+                        <div id="kpi-comision-total" class="text-xl sm:text-2xl lg:text-[1.75rem] font-bold tracking-tight tabular-nums text-slate-900 dark:text-white truncate">$ 0,00</div>
+                        <p id="kpi-comision-breakdown" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-white/60 mt-0.5 tabular-nums leading-tight">
+                            Venta: $ 0 · Señado: $ 0
+                        </p>
                     </div>
                 </div>
             </section>
 
-            <!-- B. Barra de Filtros, Acciones y Exportación -->
-            <section class="glass-card bg-white/80 dark:bg-[#1C1C1E]/85 border border-white/70 dark:border-white/[0.12] rounded-[28px] p-4 sm:p-5 flex flex-col gap-4">
+            <!-- B. Barra de Filtros, Acciones, Tabla PC y Tarjetas Móvil -->
+            <section class="glass-card bg-white/82 dark:bg-[#1C1C1E]/85 border border-white/70 dark:border-white/[0.12] rounded-[28px] p-4 sm:p-5 flex flex-col gap-4">
                 <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-                    <!-- Izquierda: + Nueva Venta + Buscador -->
+                    <!-- Izquierda: + Nueva Operación + Buscador -->
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
                         <button id="btn-new-sale" type="button" class="accent-bg hover:opacity-90 active:scale-[0.98] text-white font-semibold px-5 py-2.5 rounded-full text-sm flex items-center justify-center gap-2 shadow-md transition shrink-0">
                             <span id="icon-plus-wrap" class="flex items-center"></span>
-                            <span>Nueva Venta</span>
+                            <span>Nueva Operación</span>
                         </button>
                         <div class="relative flex-1 min-w-[200px]">
-                            <input id="filter-search" type="search" placeholder="Buscar por cliente, auto/modelo, DNI, TMK o notas..." class="w-full bg-black/[0.04] dark:bg-white/[0.07] border border-transparent accent-ring rounded-full pl-4 pr-4 py-2.5 text-base sm:text-sm focus:outline-none transition">
+                            <input id="filter-search" type="search" placeholder="Buscar por nombre, auto/modelo, teléfono, DNI o notas..." class="w-full bg-black/[0.04] dark:bg-white/[0.07] border border-transparent accent-ring rounded-full pl-4 pr-4 py-2.5 text-base sm:text-sm focus:outline-none transition">
                         </div>
                     </div>
 
-                    <!-- Derecha: Filtros Mes, Estado, Origen + Exportar CSV -->
+                    <!-- Derecha: Filtros Mes, Estado (Señado/Venta), Origen (Pilot/TMK/Salón/Referido), Orden + CSV -->
                     <div class="flex flex-wrap items-center gap-2">
                         <select id="filter-month" aria-label="Filtrar por mes" class="bg-black/[0.05] dark:bg-[#2C2C2E] rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium focus:outline-none cursor-pointer">
                             <option value="all">Todos los meses</option>
                         </select>
                         <select id="filter-status" aria-label="Filtrar por estado" class="bg-black/[0.05] dark:bg-[#2C2C2E] rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium focus:outline-none cursor-pointer">
                             <option value="all">Todos los estados</option>
-                            <option value="Pendiente">Pendiente</option>
-                            <option value="Señado">Señado</option>
-                            <option value="En evaluación">En evaluación</option>
-                            <option value="Aprobada">Aprobada</option>
-                            <option value="Entregada">Entregada</option>
-                            <option value="Caída">Caída</option>
+                            <option value="senado">Señado</option>
+                            <option value="venta">Venta</option>
                         </select>
                         <select id="filter-origin" aria-label="Filtrar por origen" class="bg-black/[0.05] dark:bg-[#2C2C2E] rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium focus:outline-none cursor-pointer">
                             <option value="all">Todos los orígenes</option>
-                            <option value="Pilot">Pilot</option>
-                            <option value="TMK">TMK</option>
-                            <option value="Salón">Salón</option>
-                            <option value="Referido">Referido</option>
-                            <option value="Otro">Otro</option>
+                            <option value="pilot">Pilot</option>
+                            <option value="tmk">TMK</option>
+                            <option value="salon">Salón</option>
+                            <option value="referido">Referido</option>
                         </select>
+                        <button id="sort-toggle-btn" type="button" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-black/[0.05] dark:bg-[#2C2C2E] hover:opacity-85 active:scale-95 transition whitespace-nowrap" title="Alternar orden por fecha">
+                            Fecha ↓
+                        </button>
                         <button id="export-csv-btn" type="button" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#30D158]/15 text-[#1E8E3E] dark:text-[#30D158] hover:bg-[#30D158]/25 active:scale-95 transition whitespace-nowrap">
                             Exportar CSV
                         </button>
@@ -325,17 +329,16 @@
 
                 <!-- C. Tabla PC (lg+) -->
                 <div id="sales-table-wrap" class="hidden lg:block overflow-x-auto -mx-2 px-2">
-                    <table class="w-full text-left border-collapse min-w-[1040px]">
+                    <table class="w-full text-left border-collapse min-w-[1060px]">
                         <thead>
                             <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-white/45 border-b border-black/[0.06] dark:border-white/[0.08]">
                                 <th class="py-2.5 px-2.5">Fecha</th>
                                 <th class="py-2.5 px-2.5">Cliente</th>
                                 <th class="py-2.5 px-2.5">Auto / Modelo</th>
                                 <th class="py-2.5 px-2.5">Origen</th>
-                                <th class="py-2.5 px-2.5 text-right">Valor Auto</th>
-                                <th class="py-2.5 px-2.5 text-center">Plan %</th>
-                                <th class="py-2.5 px-2.5 text-right">Suscripción ($)</th>
-                                <th class="py-2.5 px-2.5 text-center">Venta</th>
+                                <th class="py-2.5 px-2.5 text-right">Valor del auto</th>
+                                <th class="py-2.5 px-2.5 text-right">Suscripción / % Plan</th>
+                                <th class="py-2.5 px-2.5 text-center">Puntos</th>
                                 <th class="py-2.5 px-2.5 text-right">Comisión</th>
                                 <th class="py-2.5 px-2.5 text-center">Estado</th>
                                 <th class="py-2.5 px-2.5 text-right">Acciones</th>
@@ -351,16 +354,16 @@
                 <!-- Estado vacío -->
                 <div id="sales-empty-state" class="hidden py-12 px-4 text-center flex flex-col items-center justify-center gap-3 border-2 border-dashed border-black/10 dark:border-white/10 rounded-3xl">
                     <div id="empty-car-icon" class="w-14 h-14 rounded-2xl bg-[#007AFF]/12 text-[#007AFF] dark:text-[#5AC8FA] flex items-center justify-center"></div>
-                    <p class="text-base font-semibold text-slate-800 dark:text-white">No hay ventas para mostrar</p>
-                    <p class="text-xs text-slate-500 dark:text-white/55 max-w-sm">Tocá <b>+ Nueva Venta</b> para cargar tu primera operación y controlar valores, suscripciones y comisiones.</p>
+                    <p class="text-base font-semibold text-slate-800 dark:text-white">No hay operaciones para mostrar</p>
+                    <p class="text-xs text-slate-500 dark:text-white/55 max-w-sm">Tocá <b>+ Nueva Operación</b> para cargar un señado o venta y calcular automáticamente tu comisión exacta.</p>
                     <button id="empty-new-sale-btn" type="button" class="mt-1 px-5 py-2.5 rounded-full text-xs font-semibold accent-bg text-white shadow-sm hover:opacity-90 active:scale-95 transition">
-                        + Cargar primera venta
+                        + Cargar primera operación
                     </button>
                 </div>
             </section>
         </main>
 
-        <!-- Pie de página -->
+        <!-- Pie de página limpio -->
         <footer class="w-full flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-white/45 pt-1 pb-2">
             <div class="hidden sm:flex items-center gap-2">
                 <span>Spotlight: <kbd class="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono text-[11px]">/</kbd></span>
@@ -372,7 +375,7 @@
     </div>
 
     <!-- ================================================================
-         MODAL: NUEVA / EDITAR VENTA
+         MODAL: NUEVA / EDITAR OPERACIÓN (SEÑADO / VENTA)
     ================================================================ -->
     <div id="sale-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-md p-0 sm:p-4">
         <div class="glass-card bg-white/95 dark:bg-[#1C1C1E]/95 border-t sm:border border-white/60 dark:border-white/[0.15] rounded-t-[28px] sm:rounded-[28px] max-w-2xl w-full max-h-[92dvh] flex flex-col shadow-2xl overflow-hidden">
@@ -381,7 +384,7 @@
                 <div class="flex items-center gap-2.5">
                     <div id="sale-modal-icon" class="w-8 h-8 rounded-xl accent-bg text-white flex items-center justify-center shrink-0"></div>
                     <div>
-                        <h3 id="sale-modal-title" class="text-base font-bold text-slate-900 dark:text-white">Nueva Venta</h3>
+                        <h3 id="sale-modal-title" class="text-base font-bold text-slate-900 dark:text-white">Nueva Operación</h3>
                         <p class="text-[11px] text-slate-500 dark:text-white/50">Guardado en tiempo real en Firestore</p>
                     </div>
                 </div>
@@ -389,158 +392,144 @@
             </div>
 
             <form id="sale-form" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
-                <!-- Fecha + Nombre y Apellido -->
+                <!-- Fecha + Nombre completo -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label for="f-fecha" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Fecha</label>
                         <input id="f-fecha" type="date" class="w-full bg-black/[0.04] dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 py-2.5 text-base sm:text-sm tabular-nums focus:outline-none">
                     </div>
                     <div class="sm:col-span-2">
-                        <label for="f-cliente" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Nombre y Apellido *</label>
+                        <label for="f-cliente" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Nombre completo del cliente *</label>
                         <input id="f-cliente" type="text" required placeholder="Ej: Juan Pérez" class="w-full bg-black/[0.04] dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 py-2.5 text-base sm:text-sm focus:outline-none">
                     </div>
                 </div>
 
-                <!-- Teléfono + DNI / CUIL -->
+                <!-- Teléfono / WhatsApp + DNI / CUIL -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="f-telefono" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Teléfono / WhatsApp</label>
                         <input id="f-telefono" type="tel" placeholder="Ej: 1123456789" class="w-full bg-black/[0.04] dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 py-2.5 text-base sm:text-sm tabular-nums focus:outline-none">
                     </div>
                     <div>
-                        <label for="f-dni" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">DNI / CUIL</label>
+                        <label for="f-dni" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">DNI / CUIL (opcional)</label>
                         <input id="f-dni" type="text" inputmode="numeric" placeholder="Ej: 35123456" class="w-full bg-black/[0.04] dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 py-2.5 text-base sm:text-sm tabular-nums focus:outline-none">
                     </div>
                 </div>
 
-                <!-- PUNTO 1: Auto / Modelo (100% manual) + Condición -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="sm:col-span-2">
-                        <label for="f-auto" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Auto / Modelo *</label>
-                        <input id="f-auto" type="text" required placeholder="Ej: Volkswagen Polo Robust / Chevrolet Onix" class="w-full bg-black/[0.04] dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 py-2.5 text-base sm:text-sm focus:outline-none">
-                    </div>
+                <!-- Origen / Canal (Pilot, TMK, Salón, Referido) + Auto / Modelo 100% manual -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Condición</label>
-                        <div class="flex bg-black/[0.06] dark:bg-white/[0.08] p-1 rounded-xl text-xs font-semibold">
-                            <button type="button" data-cond="0km" class="cond-btn flex-1 py-2 rounded-lg bg-white dark:bg-white/20 text-slate-900 dark:text-white shadow-sm transition">0km</button>
-                            <button type="button" data-cond="Usado" class="cond-btn flex-1 py-2 rounded-lg text-slate-500 dark:text-white/60 transition">Usado</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PUNTO 2: Origen / Canal (Pilot, TMK, Salón, Referido, Otro — sin Propio ni Redes) -->
-                <div>
-                    <label class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1.5">Origen / Canal</label>
-                    <div class="flex flex-wrap gap-1.5" id="origin-pills">
-                        <button type="button" data-origin="Pilot" class="origin-btn px-3.5 py-2 rounded-full text-xs font-semibold accent-bg text-white shadow-sm transition">Pilot</button>
-                        <button type="button" data-origin="TMK" class="origin-btn px-3.5 py-2 rounded-full text-xs font-medium bg-black/[0.05] dark:bg-white/[0.08] text-slate-700 dark:text-white/80 transition">TMK</button>
-                        <button type="button" data-origin="Salón" class="origin-btn px-3.5 py-2 rounded-full text-xs font-medium bg-black/[0.05] dark:bg-white/[0.08] text-slate-700 dark:text-white/80 transition">Salón</button>
-                        <button type="button" data-origin="Referido" class="origin-btn px-3.5 py-2 rounded-full text-xs font-medium bg-black/[0.05] dark:bg-white/[0.08] text-slate-700 dark:text-white/80 transition">Referido</button>
-                        <button type="button" data-origin="Otro" class="origin-btn px-3.5 py-2 rounded-full text-xs font-medium bg-black/[0.05] dark:bg-white/[0.08] text-slate-700 dark:text-white/80 transition">Otro</button>
-                    </div>
-                </div>
-
-                <!-- Tipo de Venta (1 / 1/2) + TMK / Vendedor ref. + Estado -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Tipo de Venta</label>
-                        <div class="flex bg-black/[0.06] dark:bg-white/[0.08] p-1 rounded-xl text-xs font-semibold">
-                            <button type="button" data-puntos="1" class="puntos-btn flex-1 py-2 rounded-lg bg-white dark:bg-white/20 text-slate-900 dark:text-white shadow-sm transition">1 (Completa)</button>
-                            <button type="button" data-puntos="0.5" class="puntos-btn flex-1 py-2 rounded-lg text-slate-500 dark:text-white/60 transition">½ (0,5)</button>
-                        </div>
-                    </div>
-                    <div>
-                        <label for="f-tmk" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">TMK / Vendedor ref.</label>
-                        <input id="f-tmk" type="text" placeholder="Ej: Lucas" class="w-full bg-black/[0.04] dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 py-2.5 text-base sm:text-sm focus:outline-none">
-                    </div>
-                    <div>
-                        <label for="f-estado" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Estado</label>
-                        <select id="f-estado" class="w-full bg-black/[0.04] dark:bg-[#2C2C2E] border border-transparent accent-ring rounded-xl px-3 py-2.5 text-base sm:text-sm font-medium focus:outline-none">
-                            <option value="Pendiente">Pendiente</option>
-                            <option value="Señado">Señado</option>
-                            <option value="En evaluación">En evaluación</option>
-                            <option value="Aprobada">Aprobada</option>
-                            <option value="Entregada">Entregada</option>
-                            <option value="Caída">Caída</option>
+                        <label for="f-origen" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Origen / Canal</label>
+                        <select id="f-origen" class="w-full bg-black/[0.04] dark:bg-[#2C2C2E] border border-transparent accent-ring rounded-xl px-3.5 py-2.5 text-base sm:text-sm font-medium focus:outline-none">
+                            <option value="pilot">Pilot</option>
+                            <option value="tmk">TMK</option>
+                            <option value="salon">Salón</option>
+                            <option value="referido">Referido</option>
                         </select>
                     </div>
+                    <div>
+                        <label for="f-auto" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Auto / Modelo *</label>
+                        <input id="f-auto" type="text" required placeholder="VW Polo Robust 0km" class="w-full bg-black/[0.04] dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 py-2.5 text-base sm:text-sm focus:outline-none">
+                    </div>
                 </div>
 
-                <!-- Comparte con (visible si ½) -->
-                <div id="comparte-wrap" class="hidden">
-                    <label for="f-comparte" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Comparte con</label>
-                    <input id="f-comparte" type="text" placeholder="Nombre del compañero con quien compartís la venta" class="w-full bg-black/[0.04] dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 py-2.5 text-base sm:text-sm focus:outline-none">
+                <!-- Participación (1 Venta / 1/2 Venta) + Estado (Señado / Venta) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Participación</label>
+                        <div class="flex bg-black/[0.06] dark:bg-white/[0.08] p-1 rounded-xl text-xs font-semibold">
+                            <button type="button" data-puntos="1" class="puntos-btn flex-1 py-2 rounded-lg bg-white dark:bg-white/20 text-slate-900 dark:text-white shadow-sm transition">1 Venta</button>
+                            <button type="button" data-puntos="0.5" class="puntos-btn flex-1 py-2 rounded-lg text-slate-500 dark:text-white/60 transition">½ Venta</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Estado</label>
+                        <div class="flex bg-black/[0.06] dark:bg-white/[0.08] p-1 rounded-xl text-xs font-semibold">
+                            <button type="button" data-estado="senado" class="estado-btn flex-1 py-2 rounded-lg bg-[#FF9F0A] text-white shadow-sm transition">Señado</button>
+                            <button type="button" data-estado="venta" class="estado-btn flex-1 py-2 rounded-lg text-slate-500 dark:text-white/60 transition">Venta</button>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- PUNTO 3: Valor del auto + Pago de suscripción + Porcentaje del plan (%) -->
-                <div class="p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.08] space-y-3">
+                <!-- Bloque de Valores + Fórmula exacta de Comisión -->
+                <div class="p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.08] space-y-3.5">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label for="f-valor-auto" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Valor del auto ($)</label>
-                            <input id="f-valor-auto" type="text" inputmode="decimal" placeholder="Ej: 30.373.650" class="w-full bg-white/80 dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 py-2.5 text-base sm:text-sm font-semibold tabular-nums focus:outline-none">
+                            <input id="f-valor-auto" type="text" inputmode="decimal" placeholder="Ej: 30.373.650" class="w-full bg-white/85 dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 py-2.5 text-base sm:text-sm font-semibold tabular-nums focus:outline-none">
                             <p id="preview-valor-auto" class="text-[11px] text-slate-400 dark:text-white/45 mt-0.5 tabular-nums">$ 0</p>
                         </div>
                         <div>
                             <label for="f-suscripcion" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Pago de suscripción ($)</label>
-                            <input id="f-suscripcion" type="text" inputmode="decimal" placeholder="Ej: 450.000" class="w-full bg-white/80 dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 py-2.5 text-base sm:text-sm font-semibold tabular-nums focus:outline-none">
+                            <input id="f-suscripcion" type="text" inputmode="decimal" placeholder="Ej: 450.000" class="w-full bg-white/85 dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 py-2.5 text-base sm:text-sm font-semibold tabular-nums focus:outline-none">
                             <p id="preview-suscripcion" class="text-[11px] text-slate-400 dark:text-white/45 mt-0.5 tabular-nums">$ 0</p>
                         </div>
                     </div>
 
-                    <!-- Porcentaje del plan (%) manual + chips rápidos -->
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                            <label for="f-porcentaje-plan" class="text-xs font-medium text-slate-600 dark:text-white/75">Porcentaje del plan (%)</label>
-                            <div class="flex items-center gap-1">
-                                <button type="button" data-plan-pct="70" class="plan-pct-chip px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/[0.06] dark:bg-white/[0.1] hover:bg-[#007AFF]/20 hover:text-[#007AFF] dark:hover:text-[#5AC8FA] transition">70%</button>
-                                <button type="button" data-plan-pct="80" class="plan-pct-chip px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/[0.06] dark:bg-white/[0.1] hover:bg-[#007AFF]/20 hover:text-[#007AFF] dark:hover:text-[#5AC8FA] transition">80%</button>
-                                <button type="button" data-plan-pct="90" class="plan-pct-chip px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/[0.06] dark:bg-white/[0.1] hover:bg-[#007AFF]/20 hover:text-[#007AFF] dark:hover:text-[#5AC8FA] transition">90%</button>
-                                <button type="button" data-plan-pct="100" class="plan-pct-chip px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/[0.06] dark:bg-white/[0.1] hover:bg-[#007AFF]/20 hover:text-[#007AFF] dark:hover:text-[#5AC8FA] transition">100%</button>
+                    <!-- Porcentaje del plan / operación (%) + Mi % comisión -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <label for="f-plan-pct" class="text-xs font-medium text-slate-600 dark:text-white/75">Porcentaje del plan / operación (%)</label>
+                                <div class="flex items-center gap-1">
+                                    <button type="button" data-plan-pct="70" class="plan-pct-chip px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/[0.06] dark:bg-white/[0.1] hover:bg-[#007AFF]/20 hover:text-[#007AFF] dark:hover:text-[#5AC8FA] transition">70%</button>
+                                    <button type="button" data-plan-pct="80" class="plan-pct-chip px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/[0.06] dark:bg-white/[0.1] hover:bg-[#007AFF]/20 hover:text-[#007AFF] dark:hover:text-[#5AC8FA] transition">80%</button>
+                                    <button type="button" data-plan-pct="90" class="plan-pct-chip px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/[0.06] dark:bg-white/[0.1] hover:bg-[#007AFF]/20 hover:text-[#007AFF] dark:hover:text-[#5AC8FA] transition">90%</button>
+                                    <button type="button" data-plan-pct="100" class="plan-pct-chip px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/[0.06] dark:bg-white/[0.1] hover:bg-[#007AFF]/20 hover:text-[#007AFF] dark:hover:text-[#5AC8FA] transition">100%</button>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <input id="f-plan-pct" type="text" inputmode="decimal" placeholder="70, 80, 90, 100..." class="w-full bg-white/85 dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 pr-9 py-2.5 text-base sm:text-sm font-semibold tabular-nums focus:outline-none">
+                                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400 pointer-events-none">%</span>
                             </div>
                         </div>
-                        <div class="relative">
-                            <input id="f-porcentaje-plan" type="text" inputmode="decimal" placeholder="Ej: 70, 75, 80, 90, 100" class="w-full bg-white/80 dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 pr-9 py-2.5 text-base sm:text-sm font-semibold tabular-nums focus:outline-none">
-                            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400 pointer-events-none">%</span>
+                        <div>
+                            <label for="f-com-pct" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Mi % de comisión</label>
+                            <div class="relative">
+                                <input id="f-com-pct" type="text" inputmode="decimal" value="1,1" class="w-full bg-white/85 dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 pr-9 py-2.5 text-base sm:text-sm font-semibold tabular-nums focus:outline-none">
+                                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400 pointer-events-none">%</span>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Comisión 1,1% (automática + override manual) -->
-                    <div class="p-3.5 rounded-2xl bg-[#30D158]/10 dark:bg-[#30D158]/12 border border-[#30D158]/25 space-y-2.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-semibold text-[#1E8E3E] dark:text-[#30D158]">
-                                Comisión (<span id="com-pct-label" class="tabular-nums">1,1</span>%<span id="com-half-label" class="hidden"> × ½</span>):
-                            </span>
-                            <span id="preview-comision" class="text-base font-bold text-[#1E8E3E] dark:text-[#30D158] tabular-nums">$ 0,00</span>
+                    <!-- Recuadro destacado de Comisión en Vivo -->
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-[#30D158]/14 to-[#0A84FF]/10 dark:from-[#30D158]/16 dark:to-[#0A84FF]/12 border border-[#30D158]/35 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-semibold uppercase tracking-wide text-[#1E8E3E] dark:text-[#30D158]">Comisión Calculada</p>
+                                <div id="preview-comision" class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums mt-0.5">$ 0,00</div>
+                            </div>
+                            <button id="toggle-manual-com-btn" type="button" class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-black/[0.06] dark:bg-white/[0.12] text-slate-700 dark:text-white/85 hover:opacity-85 transition shrink-0">
+                                Ajustar manualmente
+                            </button>
                         </div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div>
-                                <label for="f-com-pct" class="block text-[11px] font-medium text-slate-600 dark:text-white/70 mb-0.5">% Comisión</label>
-                                <input id="f-com-pct" type="text" inputmode="decimal" value="1.1" class="w-full bg-white/80 dark:bg-white/[0.08] rounded-lg px-2.5 py-1.5 text-sm font-semibold tabular-nums focus:outline-none">
-                            </div>
-                            <div>
-                                <div class="flex items-center justify-between mb-0.5">
-                                    <label for="f-com-override" class="text-[11px] font-medium text-slate-600 dark:text-white/70">Manual ($)</label>
-                                    <button id="btn-reset-com" type="button" class="text-[10px] font-semibold text-[#007AFF] dark:text-[#5AC8FA] hover:underline">↺ 1,1%</button>
-                                </div>
-                                <input id="f-com-override" type="text" inputmode="decimal" placeholder="Auto" class="w-full bg-white/80 dark:bg-white/[0.08] rounded-lg px-2.5 py-1.5 text-sm font-semibold tabular-nums focus:outline-none">
-                            </div>
+                        <p id="preview-comision-formula" class="text-xs font-medium text-slate-600 dark:text-white/70 tabular-nums">
+                            Ingresá o tocá 70%, 80%, 90% o 100%
+                        </p>
+
+                        <!-- Input de ajuste manual oculto hasta tocar el botón -->
+                        <div id="manual-com-wrap" class="hidden pt-2 border-t border-black/[0.07] dark:border-white/[0.1] flex items-center gap-2">
+                            <input id="f-com-manual" type="text" inputmode="decimal" placeholder="Monto manual en $..." class="flex-1 bg-white/90 dark:bg-white/[0.1] rounded-xl px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none">
+                            <button id="btn-reset-formula" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#007AFF] text-white hover:opacity-90 transition shrink-0">
+                                Volver a fórmula
+                            </button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Notas / Supervisor -->
                 <div>
-                    <label for="f-notas" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Notas / Supervisor</label>
+                    <label for="f-notas" class="block text-xs font-medium text-slate-600 dark:text-white/75 mb-1">Notas / Supervisor (opcional)</label>
                     <textarea id="f-notas" rows="2" placeholder="Observaciones, documentación pendiente, supervisor..." class="w-full bg-black/[0.04] dark:bg-white/[0.07] border border-transparent accent-ring rounded-xl px-3.5 py-2.5 text-base sm:text-sm resize-none focus:outline-none"></textarea>
                 </div>
 
                 <!-- Botones -->
-                <div class="flex items-center gap-2.5 pt-2">
+                <div class="flex items-center gap-2.5 pt-1">
                     <button id="sale-submit-btn" type="submit" class="flex-1 accent-bg hover:opacity-90 active:scale-[0.98] text-white font-semibold py-3 rounded-2xl text-sm shadow-md transition">
-                        Guardar Venta
+                        Guardar Operación
                     </button>
                     <button id="sale-cancel-btn" type="button" class="px-5 py-3 rounded-2xl text-sm font-medium bg-black/[0.06] dark:bg-white/[0.1] text-slate-700 dark:text-white/85 hover:opacity-80 active:scale-95 transition">
-                        Limpiar / Cancelar
+                        Cancelar
                     </button>
                 </div>
             </form>
@@ -612,8 +601,12 @@
                         <input id="bridge-file-input" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.webp,*/*" class="hidden">
                     </label>
                     <label class="cursor-pointer px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#30D158]/15 text-[#1E8E3E] dark:text-[#30D158] hover:bg-[#30D158]/25 active:scale-95 transition">
-                        Foto / Cámara
-                        <input id="bridge-camera-input" type="file" multiple accept="image/*" class="hidden">
+                        Galería
+                        <input id="bridge-gallery-input" type="file" multiple accept="image/*" class="hidden">
+                    </label>
+                    <label class="cursor-pointer px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FF9F0A]/15 text-[#C97800] dark:text-[#FFD60A] hover:bg-[#FF9F0A]/25 active:scale-95 transition">
+                        Cámara
+                        <input id="bridge-camera-input" type="file" accept="image/*" capture="environment" class="hidden">
                     </label>
                 </div>
             </div>
@@ -647,7 +640,7 @@
         <img id="bridge-lightbox-img" src="" alt="Vista previa" class="max-w-full max-h-[88dvh] object-contain rounded-2xl shadow-2xl">
     </div>
 
-    <!-- Toast estilo iOS -->
+    <!-- Toast estilo Apple -->
     <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] flex flex-col items-center gap-2 pointer-events-none"></div>
 
     <!-- ================================================================
@@ -655,10 +648,13 @@
     ================================================================ -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import {
+            getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+            addDoc, collection, onSnapshot, query, orderBy, getDocs, writeBatch
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // 1. CONFIGURACIÓN FIREBASE
-        const firebaseConfig = {
+        // 1. CONFIGURACIÓN FIREBASE POR DEFECTO (Editable desde el modal de Nube)
+        const DEFAULT_FIREBASE_CONFIG = {
             apiKey: "AIzaSyDbI9od6ftD91nuKER9IB3p7Z4lF27K77U",
             authDomain: "mi-inicio-8b90f.firebaseapp.com",
             projectId: "mi-inicio-8b90f",
@@ -666,6 +662,18 @@
             messagingSenderId: "427031686962",
             appId: "1:427031686962:web:3ad65728b9b2b73316b12b"
         };
+
+        const CUSTOM_FB_KEY = 'mi_inicio_custom_firebase_config';
+        function getActiveFirebaseConfig() {
+            try {
+                const raw = localStorage.getItem(CUSTOM_FB_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+                }
+            } catch {}
+            return DEFAULT_FIREBASE_CONFIG;
+        }
 
         // 2. ICONOS SVG INLINE
         const ICONS = {
@@ -687,7 +695,7 @@
             trash: `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`
         };
 
-        // 3. UTILIDADES
+        // 3. HELPERS CONSISTENTES
         function escapeHtml(str) {
             return String(str ?? '')
                 .replace(/&/g, '&amp;')
@@ -697,9 +705,9 @@
                 .replace(/'/g, '&#039;');
         }
 
-        function parseARS(input) {
+        function parseARNumber(input) {
             if (typeof input === 'number') return Number.isFinite(input) ? input : 0;
-            let s = String(input ?? '').trim().replace(/\$/g, '').replace(/\s+/g, '');
+            let s = String(input ?? '').trim().replace(/\$/g, '').replace(/%/g, '').replace(/\s+/g, '');
             if (!s) return 0;
             const lastComma = s.lastIndexOf(',');
             const lastDot = s.lastIndexOf('.');
@@ -724,6 +732,24 @@
                 minimumFractionDigits: decimals,
                 maximumFractionDigits: decimals
             }).format(safe);
+        }
+
+        function formatPct(num) {
+            const safe = Number.isFinite(num) ? num : 0;
+            return new Intl.NumberFormat('es-AR', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2
+            }).format(safe) + '%';
+        }
+
+        // FÓRMULA EXACTA: Valor del auto × (Mi % comisión / 100) × (% operación / 100) × (½ ? 0.5 : 1)
+        function computeCommission(carValue, myPct, planPct, points = 1) {
+            const v = Number(carValue) || 0;
+            const c = Number(myPct) || 0;
+            const p = Number(planPct) || 0;
+            const pts = Number(points) === 0.5 ? 0.5 : 1;
+            if (v <= 0 || c <= 0 || p <= 0) return 0;
+            return Number((v * (c / 100) * (p / 100) * pts).toFixed(2));
         }
 
         function todayISO() {
@@ -785,12 +811,28 @@
             return `https://wa.me/${digits}`;
         }
 
-        // Normalización de compatibilidad hacia atrás (Punto 2 y Punto 3)
+        // Normalización de compatibilidad para registros viejos
         function normalizeOrigin(raw) {
-            if (!raw || raw === 'Propio') return 'Pilot';
-            if (raw === 'Redes') return 'Otro';
-            const allowed = ['Pilot', 'TMK', 'Salón', 'Referido', 'Otro'];
-            return allowed.includes(raw) ? raw : 'Otro';
+            const s = String(raw || '').trim().toLowerCase();
+            if (!s || s === 'propio' || s === 'pilot') return 'pilot';
+            if (s === 'tmk') return 'tmk';
+            if (s === 'salon' || s === 'salón') return 'salon';
+            if (s === 'referido') return 'referido';
+            return 'pilot';
+        }
+
+        const ORIGIN_LABELS = {
+            pilot: 'Pilot',
+            tmk: 'TMK',
+            salon: 'Salón',
+            referido: 'Referido'
+        };
+
+        // Solo 2 estados permitidos: "senado" y "venta"
+        function normalizeStatus(raw) {
+            const s = String(raw || '').trim().toLowerCase();
+            if (s === 'venta' || s === 'cobrado' || s === 'entregada' || s === 'aprobada') return 'venta';
+            return 'senado';
         }
 
         function getSubscriptionAmount(sale) {
@@ -803,16 +845,20 @@
             return 0;
         }
 
+        function getSaleCommission(sale) {
+            if (sale.comisionManual !== null && sale.comisionManual !== undefined && sale.comisionManual !== '') {
+                return Number(sale.comisionManual) || 0;
+            }
+            if (sale.comisionFinal !== undefined && sale.comisionFinal !== null && Number.isFinite(Number(sale.comisionFinal))) {
+                return Number(sale.comisionFinal);
+            }
+            const pct = Number(sale.comisionPct ?? 1.1);
+            const plan = Number(sale.porcentajePlan ?? 0);
+            const pts = Number(sale.puntos) === 0.5 ? 0.5 : 1;
+            return computeCommission(sale.valorAuto, pct, plan, pts);
+        }
+
         // 4. CONSTANTES Y ESTADO
-        const STATUS_LIST = ['Pendiente', 'Señado', 'En evaluación', 'Aprobada', 'Entregada', 'Caída'];
-        const STATUS_BADGE = {
-            'Pendiente': 'bg-[#FF9F0A]/15 text-[#C97800] dark:text-[#FFD60A]',
-            'Señado': 'bg-[#5E5CE6]/15 text-[#5E5CE6] dark:text-[#8E8DFF]',
-            'En evaluación': 'bg-[#007AFF]/15 text-[#007AFF] dark:text-[#5AC8FA]',
-            'Aprobada': 'bg-[#32ADE6]/18 text-[#0071A4] dark:text-[#64D2FF]',
-            'Entregada': 'bg-[#30D158]/15 text-[#1E8E3E] dark:text-[#30D158]',
-            'Caída': 'bg-[#FF453A]/15 text-[#D70015] dark:text-[#FF453A]'
-        };
         const ACCENT_COLORS = ['#0A84FF', '#5E5CE6', '#BF5AF2', '#FF375F', '#FF9F0A', '#30D158'];
         const WALLPAPER_PRESETS = [
             { id: 'default', name: 'macOS Sequoia', type: 'default', preview: 'linear-gradient(135deg, #007AFF 0%, #5856D6 50%, #1C1C1E 100%)' },
@@ -820,8 +866,8 @@
             { id: 'yosemite', name: 'Yosemite', type: 'image', value: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80', preview: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=60' },
             { id: 'bigsur', name: 'Big Sur', type: 'image', value: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80', preview: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=60' },
             { id: 'mojave', name: 'Mojave Night', type: 'image', value: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1920&q=80', preview: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=300&q=60' },
-            { id: 'bosque', name: 'Bosque Niebla', type: 'image', value: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=80', preview: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=300&q=60' },
-            { id: 'aurora', name: 'Aurora', type: 'gradient', value: 'radial-gradient(circle at 20% 20%, rgba(16,185,129,0.45), transparent 50%), radial-gradient(circle at 80% 30%, rgba(56,189,248,0.45), transparent 50%), linear-gradient(160deg, #040b14 0%, #0f172a 100%)', preview: 'linear-gradient(135deg, #10b981 0%, #38bdf8 50%, #0f172a 100%)' },
+            { id: 'aurora', name: 'Aurora Boreal', type: 'gradient', value: 'radial-gradient(circle at 20% 20%, rgba(16,185,129,0.45), transparent 50%), radial-gradient(circle at 80% 30%, rgba(56,189,248,0.45), transparent 50%), linear-gradient(160deg, #040b14 0%, #0f172a 100%)', preview: 'linear-gradient(135deg, #10b981 0%, #38bdf8 50%, #0f172a 100%)' },
+            { id: 'bosque', name: 'Bosque Nocturno', type: 'image', value: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=80', preview: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=300&q=60' },
             { id: 'minimal', name: 'Minimal Oscuro', type: 'gradient', value: 'linear-gradient(145deg, #090A0F 0%, #161824 50%, #090A0F 100%)', preview: 'linear-gradient(135deg, #161824 0%, #090A0F 100%)' }
         ];
 
@@ -829,46 +875,53 @@
         const initialSyncCode = sanitizeSyncCode(urlSync || localStorage.getItem('mi_inicio_sync_code') || 'mi-inicio-apple');
         localStorage.setItem('mi_inicio_sync_code', initialSyncCode);
 
-        const PREFS_KEY = 'mi_inicio_prefs_v3';
-        const SALES_KEY = 'mi_inicio_sales_v3';
+        const PREFS_KEY = 'mi_inicio_prefs_v4';
+        const SALES_KEY = 'mi_inicio_sales_v4';
         const cachedPrefs = (() => { try { return JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'); } catch { return {}; } })();
         const cachedSales = (() => { try { return JSON.parse(localStorage.getItem(SALES_KEY) || '[]'); } catch { return []; } })();
 
         const state = {
             syncCode: initialSyncCode,
-            userName: cachedPrefs.userName || 'Angel',
-            theme: cachedPrefs.theme || 'dark',
-            accentColor: cachedPrefs.accentColor || '#0A84FF',
-            wallpaper: cachedPrefs.wallpaper || { type: 'default', value: '', dim: 48, blur: true },
-            use24h: typeof cachedPrefs.use24h === 'boolean' ? cachedPrefs.use24h : true,
-            zenMode: Boolean(cachedPrefs.zenMode),
+            name: cachedPrefs.name || 'Angel',
             city: cachedPrefs.city || 'Buenos Aires',
+            theme: cachedPrefs.theme || 'dark',
+            clock24h: typeof cachedPrefs.clock24h === 'boolean' ? cachedPrefs.clock24h : true,
+            wallpaper: cachedPrefs.wallpaper || { type: 'default', value: '' },
+            wallpaperDarkness: typeof cachedPrefs.wallpaperDarkness === 'number' ? cachedPrefs.wallpaperDarkness : 48,
+            wallpaperBlur: cachedPrefs.wallpaperBlur !== false,
+            accent: cachedPrefs.accent || '#0A84FF',
+            defaultCommissionRate: typeof cachedPrefs.defaultCommissionRate === 'number' ? cachedPrefs.defaultCommissionRate : 1.1,
+            zenMode: Boolean(cachedPrefs.zenMode),
             defaultEngine: cachedPrefs.defaultEngine || 'google',
             sales: Array.isArray(cachedSales) ? cachedSales : [],
             dolarData: [],
-            // Filtros
+            // Filtros y orden
             filterSearch: '',
             filterMonth: 'all',
             filterStatus: 'all',
             filterOrigin: 'all',
+            sortDesc: true,
             // Formulario
             editingId: null,
-            formCond: '0km',
-            formOrigin: 'Pilot',
-            formPuntos: 1
+            formPuntos: 1,
+            formEstado: 'senado',
+            manualComOpen: false
         };
 
         function persistPrefsLocal() {
             try {
                 localStorage.setItem('mi_inicio_sync_code', state.syncCode);
                 localStorage.setItem(PREFS_KEY, JSON.stringify({
-                    userName: state.userName,
-                    theme: state.theme,
-                    accentColor: state.accentColor,
-                    wallpaper: state.wallpaper,
-                    use24h: state.use24h,
-                    zenMode: state.zenMode,
+                    name: state.name,
                     city: state.city,
+                    theme: state.theme,
+                    clock24h: state.clock24h,
+                    wallpaper: state.wallpaper,
+                    wallpaperDarkness: state.wallpaperDarkness,
+                    wallpaperBlur: state.wallpaperBlur,
+                    accent: state.accent,
+                    defaultCommissionRate: state.defaultCommissionRate,
+                    zenMode: state.zenMode,
                     defaultEngine: state.defaultEngine
                 }));
             } catch {}
@@ -878,8 +931,9 @@
             try { localStorage.setItem(SALES_KEY, JSON.stringify(state.sales)); } catch {}
         }
 
-        // 5. FIRESTORE SYNC (PREFS, SALES, BRIDGE)
+        // 5. FIREBASE FIRESTORE (PREFS, SALES, BRIDGE + CHUNKS EN SUBCOLECCIÓN)
         let db = null;
+        let activeConfig = getActiveFirebaseConfig();
         let lastCloudError = null;
         let unsubPrefs = null;
         let unsubSales = null;
@@ -889,7 +943,7 @@
         let bridgeClearTimeout = null;
         const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
         const currentDeviceLabel = isMobile ? 'Celular' : 'PC';
-        const BRIDGE_CHUNK_SIZE = 600 * 1024; // < 650 KB por chunk
+        const BRIDGE_CHUNK_SIZE = 600000;
 
         function updateCloudUI(status, text) {
             const dot = document.getElementById('cloud-status-dot');
@@ -901,12 +955,9 @@
             } else if (status === 'syncing') {
                 dot.className = 'w-2 h-2 rounded-full bg-[#0A84FF] animate-ping';
                 lbl.textContent = text || 'Sincronizando...';
-            } else if (status === 'error') {
-                dot.className = 'w-2 h-2 rounded-full bg-[#FF453A]';
-                lbl.textContent = text || 'Error nube';
             } else {
                 dot.className = 'w-2 h-2 rounded-full bg-[#FF9F0A]';
-                lbl.textContent = text || 'Modo local';
+                lbl.textContent = text || 'Modo Local';
             }
         }
 
@@ -916,13 +967,16 @@
             try {
                 updateCloudUI('syncing');
                 await setDoc(doc(db, 'workspaces', state.syncCode), {
-                    userName: state.userName,
-                    theme: state.theme,
-                    accentColor: state.accentColor,
-                    wallpaper: state.wallpaper,
-                    use24h: state.use24h,
-                    zenMode: state.zenMode,
+                    name: state.name,
                     city: state.city,
+                    theme: state.theme,
+                    clock24h: state.clock24h,
+                    wallpaper: state.wallpaper,
+                    wallpaperDarkness: state.wallpaperDarkness,
+                    wallpaperBlur: state.wallpaperBlur,
+                    accent: state.accent,
+                    defaultCommissionRate: state.defaultCommissionRate,
+                    zenMode: state.zenMode,
                     defaultEngine: state.defaultEngine,
                     updatedAt: Date.now()
                 }, { merge: true });
@@ -930,7 +984,7 @@
                 updateCloudUI('synced');
             } catch (err) {
                 lastCloudError = err.code || err.message;
-                updateCloudUI('error', 'Revisar reglas');
+                updateCloudUI('offline', 'Modo Local');
             }
         }
 
@@ -948,8 +1002,8 @@
                 updateCloudUI('synced');
             } catch (err) {
                 lastCloudError = err.code || err.message;
-                updateCloudUI('error', 'Revisar reglas');
-                showToast('Guardado local (error nube)', 'error');
+                updateCloudUI('offline', 'Modo Local');
+                showToast('Guardado local (sin nube)', 'info');
             }
         }
 
@@ -964,7 +1018,7 @@
                 updateCloudUI('synced');
             } catch (err) {
                 lastCloudError = err.code || err.message;
-                updateCloudUI('error', 'Revisar reglas');
+                updateCloudUI('offline', 'Modo Local');
             }
         }
 
@@ -979,19 +1033,22 @@
             if (unsubSales) unsubSales();
             if (unsubBridge) unsubBridge();
 
-            updateCloudUI('syncing', 'Conectando...');
+            updateCloudUI('syncing', 'Sincronizando...');
 
             unsubPrefs = onSnapshot(doc(db, 'workspaces', state.syncCode), (snap) => {
                 lastCloudError = null;
                 if (snap.exists()) {
                     const d = snap.data();
-                    if (typeof d.userName === 'string') state.userName = d.userName;
-                    if (typeof d.theme === 'string') state.theme = d.theme;
-                    if (typeof d.accentColor === 'string') state.accentColor = d.accentColor;
-                    if (d.wallpaper && typeof d.wallpaper === 'object') state.wallpaper = d.wallpaper;
-                    if (typeof d.use24h === 'boolean') state.use24h = d.use24h;
-                    if (typeof d.zenMode === 'boolean') state.zenMode = d.zenMode;
+                    if (typeof d.name === 'string') state.name = d.name;
                     if (typeof d.city === 'string') state.city = d.city;
+                    if (typeof d.theme === 'string') state.theme = d.theme;
+                    if (typeof d.clock24h === 'boolean') state.clock24h = d.clock24h;
+                    if (d.wallpaper && typeof d.wallpaper === 'object') state.wallpaper = d.wallpaper;
+                    if (typeof d.wallpaperDarkness === 'number') state.wallpaperDarkness = d.wallpaperDarkness;
+                    if (typeof d.wallpaperBlur === 'boolean') state.wallpaperBlur = d.wallpaperBlur;
+                    if (typeof d.accent === 'string') state.accent = d.accent;
+                    if (typeof d.defaultCommissionRate === 'number') state.defaultCommissionRate = d.defaultCommissionRate;
+                    if (typeof d.zenMode === 'boolean') state.zenMode = d.zenMode;
                     if (typeof d.defaultEngine === 'string') {
                         state.defaultEngine = d.defaultEngine;
                         const se = document.getElementById('search-engine');
@@ -1005,7 +1062,7 @@
                 updateCloudUI('synced');
             }, (err) => {
                 lastCloudError = err.code || err.message;
-                updateCloudUI('error', 'Revisar reglas');
+                updateCloudUI('offline', 'Modo Local');
             });
 
             unsubSales = onSnapshot(collection(db, 'workspaces', state.syncCode, 'sales'), (snap) => {
@@ -1017,33 +1074,33 @@
                 state.sales = list;
                 persistSalesLocal();
                 renderSales();
-            }, (err) => {
-                console.error('Sales listener error:', err);
+            }, () => {
+                updateCloudUI('offline', 'Modo Local');
             });
 
-            unsubBridge = onSnapshot(collection(db, 'workspaces', state.syncCode, 'bridge'), (snap) => {
+            const bridgeQuery = query(collection(db, 'workspaces', state.syncCode, 'bridge'), orderBy('createdAt', 'desc'));
+            unsubBridge = onSnapshot(bridgeQuery, (snap) => {
                 const list = [];
                 snap.forEach(ds => {
                     const d = ds.data();
                     if (d) list.push({ id: ds.id, ...d });
                 });
-                list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                 bridgeItems = list;
                 updateBridgeBadge();
                 renderBridgeFeed();
-            }, (err) => {
-                console.error('Bridge listener error:', err);
-            });
+            }, () => {});
         }
 
         function initFirebase() {
             try {
-                const app = initializeApp(firebaseConfig);
+                activeConfig = getActiveFirebaseConfig();
+                const app = initializeApp(activeConfig);
                 db = getFirestore(app);
                 subscribeWorkspace(state.syncCode);
             } catch (err) {
                 console.error(err);
-                updateCloudUI('offline', 'Modo local');
+                lastCloudError = err.message;
+                updateCloudUI('offline', 'Modo Local');
             }
         }
 
@@ -1064,7 +1121,7 @@
             const overlay = document.getElementById('wallpaper-overlay');
             const orbs = document.getElementById('default-orbs');
             if (!layer || !overlay || !orbs) return;
-            const wp = state.wallpaper || { type: 'default', dim: 48, blur: true };
+            const wp = state.wallpaper || { type: 'default', value: '' };
             if (!wp.type || wp.type === 'default') {
                 layer.classList.add('hidden');
                 overlay.classList.add('hidden');
@@ -1075,8 +1132,8 @@
             layer.classList.remove('hidden');
             overlay.classList.remove('hidden');
             layer.style.backgroundImage = wp.type === 'image' ? `url('${wp.value}')` : wp.value;
-            overlay.style.backgroundColor = `rgba(2, 6, 23, ${(wp.dim ?? 48) / 100})`;
-            overlay.style.backdropFilter = wp.blur !== false ? 'blur(3px)' : 'none';
+            overlay.style.backgroundColor = `rgba(2, 6, 23, ${(state.wallpaperDarkness ?? 48) / 100})`;
+            overlay.style.backdropFilter = state.wallpaperBlur ? 'blur(3px)' : 'none';
         }
 
         function applyZen() {
@@ -1090,9 +1147,9 @@
         }
 
         function applyAppearance() {
-            document.documentElement.style.setProperty('--apple-accent', state.accentColor || '#0A84FF');
+            document.documentElement.style.setProperty('--apple-accent', state.accent || '#0A84FF');
             const n = document.getElementById('user-name-display');
-            if (n) n.textContent = state.userName;
+            if (n) n.textContent = state.name;
             applyTheme();
             applyWallpaper();
             applyZen();
@@ -1105,7 +1162,7 @@
             const m = String(now.getMinutes()).padStart(2, '0');
             const s = String(now.getSeconds()).padStart(2, '0');
             const ap = document.getElementById('clock-ampm');
-            if (!state.use24h) {
+            if (!state.clock24h) {
                 if (ap) { ap.textContent = h >= 12 ? 'PM' : 'AM'; ap.classList.remove('hidden'); }
                 h = h % 12 || 12;
             } else if (ap) ap.classList.add('hidden');
@@ -1159,7 +1216,7 @@
             }
         }
 
-        // 7. SPOTLIGHT + EVALUADOR MATEMÁTICO SEGURO CON %
+        // 7. SPOTLIGHT + EVALUADOR MATEMÁTICO (%) + CONVERSOR USD/ARS
         const SEARCH_ENGINES = {
             google: 'https://www.google.com/search?q=',
             youtube: 'https://www.youtube.com/results?search_query=',
@@ -1178,7 +1235,7 @@
             if (!/^[0-9+\-*/().%]+$/.test(expr) || !/\d/.test(expr)) return null;
             let guard = 0;
             const addSubPct = /(\d+(?:\.\d+)?)([+\-])(\d+(?:\.\d+)?)%/;
-            while (addSubPct.test(expr) && guard++ < 10) {
+            while (addSubPct.test(expr) && guard++ < 12) {
                 expr = expr.replace(addSubPct, '($1$2($1*$3/100))');
             }
             expr = expr.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
@@ -1214,7 +1271,7 @@
             return Number.isFinite(res) && pos === tokens.length ? Number(res.toFixed(4)) : null;
         }
 
-        let liveMathResult = null;
+        let liveHelperCopyValue = null;
         const searchInput = document.getElementById('search-input');
         const searchHelper = document.getElementById('search-helper');
         const searchHelperText = document.getElementById('search-helper-text');
@@ -1222,28 +1279,59 @@
 
         searchInput?.addEventListener('input', () => {
             const raw = searchInput.value.trim();
-            liveMathResult = null;
+            liveHelperCopyValue = null;
             const first = raw.split(' ')[0].toLowerCase();
+
+            // Comandos !yt !w !m
             if (BANG_COMMANDS[first]) {
                 searchHelperText.textContent = `Atajo: ${BANG_COMMANDS[first].label}`;
                 searchHelperCopy.classList.add('hidden');
                 searchHelper.classList.remove('hidden'); searchHelper.classList.add('flex');
                 return;
             }
-            if (/^[0-9+\-*/().,%\s]+$/.test(raw) && /[+\-*/%]/.test(raw) && /\d/.test(raw)) {
-                const res = safeEvaluateMath(raw);
-                if (res !== null) {
-                    liveMathResult = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 4 }).format(res);
-                    searchHelperText.textContent = `= ${liveMathResult}`;
+
+            // Conversor USD <-> ARS en vivo
+            const fxMatch = raw.match(/^([0-9.,]+)\s*(usd|ars)$/i);
+            if (fxMatch && state.dolarData.length) {
+                const amount = parseARNumber(fxMatch[1]);
+                const cur = fxMatch[2].toLowerCase();
+                const blue = state.dolarData.find(d => d.casa === 'blue')?.venta;
+                const oficial = state.dolarData.find(d => d.casa === 'oficial')?.venta;
+                const mep = state.dolarData.find(d => d.casa === 'bolsa')?.venta;
+                if (amount > 0 && blue) {
+                    if (cur === 'usd') {
+                        const valBlue = formatARS(amount * blue, 0);
+                        liveHelperCopyValue = valBlue;
+                        searchHelperText.textContent = `Blue: ${valBlue}` + (oficial ? ` · Oficial: ${formatARS(amount * oficial, 0)}` : '') + (mep ? ` · MEP: ${formatARS(amount * mep, 0)}` : '');
+                    } else {
+                        const valBlue = `USD ${(amount / blue).toFixed(2)}`;
+                        liveHelperCopyValue = valBlue;
+                        searchHelperText.textContent = `Blue: ${valBlue}` + (oficial ? ` · Oficial: USD ${(amount / oficial).toFixed(2)}` : '') + (mep ? ` · MEP: USD ${(amount / mep).toFixed(2)}` : '');
+                    }
                     searchHelperCopy.classList.remove('hidden');
                     searchHelper.classList.remove('hidden'); searchHelper.classList.add('flex');
                     return;
                 }
             }
+
+            // Calculadora en vivo con %
+            if (/^[0-9+\-*/().,%\s]+$/.test(raw) && /[+\-*/%]/.test(raw) && /\d/.test(raw)) {
+                const res = safeEvaluateMath(raw);
+                if (res !== null) {
+                    liveHelperCopyValue = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 4 }).format(res);
+                    searchHelperText.textContent = `= ${liveHelperCopyValue}`;
+                    searchHelperCopy.classList.remove('hidden');
+                    searchHelper.classList.remove('hidden'); searchHelper.classList.add('flex');
+                    return;
+                }
+            }
+
             searchHelper.classList.add('hidden'); searchHelper.classList.remove('flex');
         });
 
-        searchHelperCopy?.addEventListener('click', () => { if (liveMathResult) copyText(liveMathResult, `Copiado: ${liveMathResult}`); });
+        searchHelperCopy?.addEventListener('click', () => {
+            if (liveHelperCopyValue) copyText(liveHelperCopyValue, `Copiado: ${liveHelperCopyValue}`);
+        });
 
         document.getElementById('search-engine')?.addEventListener('change', (e) => {
             state.defaultEngine = e.target.value;
@@ -1271,30 +1359,13 @@
         window.addEventListener('keydown', (e) => {
             const tag = document.activeElement?.tagName?.toLowerCase() || '';
             if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
-                e.preventDefault(); searchInput?.focus();
+                e.preventDefault();
+                searchInput?.focus();
             }
         });
 
-        // 8. FORMULARIO Y SISTEMA DE VENTAS
+        // 8. FORMULARIO Y SISTEMA DE VENTAS (SOLO SEÑADO / VENTA + FÓRMULA EXACTA)
         const saleModal = document.getElementById('sale-modal');
-
-        function updateCondUI() {
-            document.querySelectorAll('.cond-btn').forEach(b => {
-                const act = b.getAttribute('data-cond') === state.formCond;
-                b.className = act
-                    ? 'cond-btn flex-1 py-2 rounded-lg bg-white dark:bg-white/20 text-slate-900 dark:text-white shadow-sm transition'
-                    : 'cond-btn flex-1 py-2 rounded-lg text-slate-500 dark:text-white/60 transition';
-            });
-        }
-
-        function updateOriginUI() {
-            document.querySelectorAll('.origin-btn').forEach(b => {
-                const act = b.getAttribute('data-origin') === state.formOrigin;
-                b.className = act
-                    ? 'origin-btn px-3.5 py-2 rounded-full text-xs font-semibold accent-bg text-white shadow-sm transition'
-                    : 'origin-btn px-3.5 py-2 rounded-full text-xs font-medium bg-black/[0.05] dark:bg-white/[0.08] text-slate-700 dark:text-white/80 transition';
-            });
-        }
 
         function updatePuntosUI() {
             document.querySelectorAll('.puntos-btn').forEach(b => {
@@ -1303,65 +1374,95 @@
                     ? 'puntos-btn flex-1 py-2 rounded-lg bg-white dark:bg-white/20 text-slate-900 dark:text-white shadow-sm transition'
                     : 'puntos-btn flex-1 py-2 rounded-lg text-slate-500 dark:text-white/60 transition';
             });
-            document.getElementById('comparte-wrap')?.classList.toggle('hidden', state.formPuntos !== 0.5);
-            document.getElementById('com-half-label')?.classList.toggle('hidden', state.formPuntos !== 0.5);
             recalcSalePreview();
         }
 
+        function updateEstadoUI() {
+            document.querySelectorAll('.estado-btn').forEach(b => {
+                const v = b.getAttribute('data-estado');
+                const act = v === state.formEstado;
+                if (act) {
+                    b.className = v === 'venta'
+                        ? 'estado-btn flex-1 py-2 rounded-lg bg-[#30D158] text-black font-bold shadow-sm transition'
+                        : 'estado-btn flex-1 py-2 rounded-lg bg-[#FF9F0A] text-white font-bold shadow-sm transition';
+                } else {
+                    b.className = 'estado-btn flex-1 py-2 rounded-lg text-slate-500 dark:text-white/60 transition';
+                }
+            });
+        }
+
         function recalcSalePreview() {
-            const valorAuto = parseARS(document.getElementById('f-valor-auto').value);
-            const suscripcion = parseARS(document.getElementById('f-suscripcion').value);
-            const comPct = parseARS(document.getElementById('f-com-pct').value);
-            const overrideRaw = document.getElementById('f-com-override').value.trim();
+            const valorAuto = parseARNumber(document.getElementById('f-valor-auto').value);
+            const suscripcion = parseARNumber(document.getElementById('f-suscripcion').value);
+            const planPctRaw = document.getElementById('f-plan-pct').value.trim();
+            const planPct = parseARNumber(planPctRaw);
+            const comPct = parseARNumber(document.getElementById('f-com-pct').value);
+            const manualRaw = document.getElementById('f-com-manual').value.trim();
 
             document.getElementById('preview-valor-auto').textContent = formatARS(valorAuto);
             document.getElementById('preview-suscripcion').textContent = formatARS(suscripcion);
-            document.getElementById('com-pct-label').textContent = String(comPct).replace('.', ',');
 
-            const autoCom = Number(((valorAuto * (comPct / 100)) * state.formPuntos).toFixed(2));
-            const finalCom = overrideRaw !== '' ? parseARS(overrideRaw) : autoCom;
-            document.getElementById('preview-comision').textContent = formatARS(finalCom, 2);
+            const comEl = document.getElementById('preview-comision');
+            const formulaEl = document.getElementById('preview-comision-formula');
+
+            if (manualRaw !== '') {
+                comEl.textContent = formatARS(parseARNumber(manualRaw), 2);
+                formulaEl.textContent = 'Ajuste manual aplicado';
+                return;
+            }
+
+            if (planPctRaw === '' || planPct <= 0) {
+                comEl.textContent = '$ 0,00';
+                formulaEl.textContent = 'Ingresá o tocá 70%, 80%, 90% o 100%';
+                return;
+            }
+
+            const result = computeCommission(valorAuto, comPct, planPct, state.formPuntos);
+            comEl.textContent = formatARS(result, 2);
+            const halfStr = state.formPuntos === 0.5 ? ' × ½' : '';
+            formulaEl.textContent = `${formatARS(valorAuto)} × ${formatPct(comPct)} × ${formatPct(planPct)}${halfStr}`;
         }
 
         function openSaleModal(sale = null) {
             state.editingId = sale ? sale.id : null;
             document.getElementById('sale-form').reset();
+            state.manualComOpen = false;
+            document.getElementById('manual-com-wrap').classList.add('hidden');
 
             if (sale) {
-                document.getElementById('sale-modal-title').textContent = 'Editar Venta';
+                document.getElementById('sale-modal-title').textContent = 'Editar Operación';
                 document.getElementById('sale-submit-btn').textContent = 'Guardar Cambios';
                 document.getElementById('f-fecha').value = sale.fecha || todayISO();
                 document.getElementById('f-cliente').value = sale.cliente || sale.nombre || '';
                 document.getElementById('f-telefono').value = sale.telefono || '';
                 document.getElementById('f-dni').value = sale.dni || '';
+                document.getElementById('f-origen').value = normalizeOrigin(sale.origen);
                 document.getElementById('f-auto').value = sale.auto || '';
-                state.formCond = sale.condicion === 'Usado' ? 'Usado' : '0km';
-                state.formOrigin = normalizeOrigin(sale.origen);
-                state.formPuntos = Number(sale.puntos) === 0.5 ? 0.5 : 1;
-                document.getElementById('f-comparte').value = sale.comparte || '';
-                document.getElementById('f-tmk').value = sale.tmk || '';
-                document.getElementById('f-estado').value = STATUS_LIST.includes(sale.estado) ? sale.estado : 'Pendiente';
                 document.getElementById('f-valor-auto').value = sale.valorAuto ? String(sale.valorAuto) : '';
                 const subVal = getSubscriptionAmount(sale);
                 document.getElementById('f-suscripcion').value = subVal ? String(subVal) : '';
-                document.getElementById('f-porcentaje-plan').value = sale.porcentajePlan !== undefined && sale.porcentajePlan !== null ? String(sale.porcentajePlan) : '';
-                document.getElementById('f-com-pct').value = sale.comisionPct !== undefined ? String(sale.comisionPct) : '1.1';
-                document.getElementById('f-com-override').value = sale.comisionManual ? String(sale.comisionManual) : '';
+                document.getElementById('f-plan-pct').value = sale.porcentajePlan !== undefined && sale.porcentajePlan !== null && sale.porcentajePlan !== '' ? String(sale.porcentajePlan) : '';
+                document.getElementById('f-com-pct').value = sale.comisionPct !== undefined ? String(sale.comisionPct).replace('.', ',') : String(state.defaultCommissionRate).replace('.', ',');
+                if (sale.comisionManual !== null && sale.comisionManual !== undefined && sale.comisionManual !== '') {
+                    document.getElementById('f-com-manual').value = String(sale.comisionManual);
+                    state.manualComOpen = true;
+                    document.getElementById('manual-com-wrap').classList.remove('hidden');
+                }
+                state.formPuntos = Number(sale.puntos) === 0.5 ? 0.5 : 1;
+                state.formEstado = normalizeStatus(sale.estado);
                 document.getElementById('f-notas').value = sale.notas || '';
             } else {
-                document.getElementById('sale-modal-title').textContent = 'Nueva Venta';
-                document.getElementById('sale-submit-btn').textContent = 'Guardar Venta';
+                document.getElementById('sale-modal-title').textContent = 'Nueva Operación';
+                document.getElementById('sale-submit-btn').textContent = 'Guardar Operación';
                 document.getElementById('f-fecha').value = todayISO();
-                state.formCond = '0km';
-                state.formOrigin = 'Pilot';
+                document.getElementById('f-origen').value = 'pilot';
+                document.getElementById('f-com-pct').value = String(state.defaultCommissionRate).replace('.', ',');
                 state.formPuntos = 1;
-                document.getElementById('f-com-pct').value = '1.1';
-                document.getElementById('f-estado').value = 'Pendiente';
+                state.formEstado = 'senado';
             }
 
-            updateCondUI();
-            updateOriginUI();
             updatePuntosUI();
+            updateEstadoUI();
             recalcSalePreview();
             saleModal.classList.remove('hidden');
             saleModal.classList.add('flex');
@@ -1379,24 +1480,28 @@
         document.getElementById('sale-cancel-btn')?.addEventListener('click', closeSaleModal);
         saleModal?.addEventListener('click', (e) => { if (e.target === saleModal) closeSaleModal(); });
 
-        document.querySelectorAll('.cond-btn').forEach(b => b.addEventListener('click', () => {
-            state.formCond = b.getAttribute('data-cond'); updateCondUI();
-        }));
-        document.querySelectorAll('.origin-btn').forEach(b => b.addEventListener('click', () => {
-            state.formOrigin = b.getAttribute('data-origin'); updateOriginUI();
-        }));
         document.querySelectorAll('.puntos-btn').forEach(b => b.addEventListener('click', () => {
-            state.formPuntos = Number(b.getAttribute('data-puntos')); updatePuntosUI();
+            state.formPuntos = Number(b.getAttribute('data-puntos'));
+            updatePuntosUI();
+        }));
+        document.querySelectorAll('.estado-btn').forEach(b => b.addEventListener('click', () => {
+            state.formEstado = b.getAttribute('data-estado');
+            updateEstadoUI();
         }));
         document.querySelectorAll('.plan-pct-chip').forEach(b => b.addEventListener('click', () => {
-            document.getElementById('f-porcentaje-plan').value = b.getAttribute('data-plan-pct');
+            document.getElementById('f-plan-pct').value = b.getAttribute('data-plan-pct');
+            recalcSalePreview();
         }));
-        ['f-valor-auto', 'f-suscripcion', 'f-com-pct', 'f-com-override'].forEach(id => {
+        ['f-valor-auto', 'f-suscripcion', 'f-plan-pct', 'f-com-pct', 'f-com-manual'].forEach(id => {
             document.getElementById(id)?.addEventListener('input', recalcSalePreview);
         });
-        document.getElementById('btn-reset-com')?.addEventListener('click', () => {
-            document.getElementById('f-com-pct').value = '1.1';
-            document.getElementById('f-com-override').value = '';
+        document.getElementById('toggle-manual-com-btn')?.addEventListener('click', () => {
+            state.manualComOpen = !state.manualComOpen;
+            document.getElementById('manual-com-wrap').classList.toggle('hidden', !state.manualComOpen);
+            if (state.manualComOpen) document.getElementById('f-com-manual').focus();
+        });
+        document.getElementById('btn-reset-formula')?.addEventListener('click', () => {
+            document.getElementById('f-com-manual').value = '';
             recalcSalePreview();
         });
 
@@ -1406,15 +1511,21 @@
             const auto = document.getElementById('f-auto').value.trim();
             if (!cliente || !auto) { showToast('Completá cliente y auto/modelo', 'error'); return; }
 
-            const valorAuto = parseARS(document.getElementById('f-valor-auto').value);
-            const pagoSuscripcion = parseARS(document.getElementById('f-suscripcion').value);
-            const pctRaw = document.getElementById('f-porcentaje-plan').value.trim();
-            const porcentajePlan = pctRaw !== '' ? parseARS(pctRaw) : '';
-            const comisionPct = parseARS(document.getElementById('f-com-pct').value) || 1.1;
-            const overrideRaw = document.getElementById('f-com-override').value.trim();
-            const comisionManual = overrideRaw !== '' ? parseARS(overrideRaw) : null;
-            const autoCom = Number(((valorAuto * (comisionPct / 100)) * state.formPuntos).toFixed(2));
+            const valorAuto = parseARNumber(document.getElementById('f-valor-auto').value);
+            const pagoSuscripcion = parseARNumber(document.getElementById('f-suscripcion').value);
+            const planRaw = document.getElementById('f-plan-pct').value.trim();
+            const porcentajePlan = planRaw !== '' ? parseARNumber(planRaw) : '';
+            const comisionPct = parseARNumber(document.getElementById('f-com-pct').value) || state.defaultCommissionRate;
+            const manualRaw = document.getElementById('f-com-manual').value.trim();
+            const comisionManual = manualRaw !== '' ? parseARNumber(manualRaw) : null;
+            const autoCom = computeCommission(valorAuto, comisionPct, porcentajePlan, state.formPuntos);
             const comisionFinal = comisionManual !== null ? comisionManual : autoCom;
+
+            // Recordar la tasa de comisión por defecto
+            if (comisionPct > 0 && comisionPct !== state.defaultCommissionRate) {
+                state.defaultCommissionRate = comisionPct;
+                savePrefsCloud();
+            }
 
             const existing = state.editingId ? state.sales.find(s => s.id === state.editingId) : null;
             const sale = {
@@ -1423,20 +1534,16 @@
                 cliente,
                 telefono: document.getElementById('f-telefono').value.trim(),
                 dni: document.getElementById('f-dni').value.trim(),
+                origen: normalizeOrigin(document.getElementById('f-origen').value),
                 auto,
-                condicion: state.formCond,
-                origen: state.formOrigin,
-                puntos: state.formPuntos,
-                tipo: state.formPuntos === 0.5 ? '½ (0,5)' : '1 (Completa)',
-                comparte: state.formPuntos === 0.5 ? document.getElementById('f-comparte').value.trim() : '',
-                tmk: document.getElementById('f-tmk').value.trim(),
-                estado: document.getElementById('f-estado').value,
                 valorAuto,
                 pagoSuscripcion,
                 porcentajePlan,
                 comisionPct,
                 comisionManual,
                 comisionFinal,
+                puntos: state.formPuntos,
+                estado: state.formEstado,
                 notas: document.getElementById('f-notas').value.trim(),
                 createdAt: existing?.createdAt || Date.now(),
                 updatedAt: Date.now()
@@ -1445,14 +1552,14 @@
             const wasEdit = Boolean(state.editingId);
             await saveSaleCloud(sale);
             closeSaleModal();
-            showToast(wasEdit ? 'Venta actualizada ✓' : 'Venta guardada ✓', 'success');
+            showToast(wasEdit ? 'Operación actualizada ✓' : 'Operación guardada ✓', 'success');
         });
 
         function populateMonthFilter() {
             const sel = document.getElementById('filter-month');
             if (!sel) return;
             const curVal = state.filterMonth;
-            const months = new Set([todayISO().slice(0, 7)]);
+            const months = new Set();
             state.sales.forEach(s => { if (s.fecha && s.fecha.length >= 7) months.add(s.fecha.slice(0, 7)); });
             const sorted = Array.from(months).sort((a, b) => b.localeCompare(a));
             sel.innerHTML = `<option value="all">Todos los meses</option>` + sorted.map(m => `<option value="${m}">${m}</option>`).join('');
@@ -1463,34 +1570,41 @@
             const q = state.filterSearch.trim().toLowerCase();
             return state.sales.filter(s => {
                 if (state.filterMonth !== 'all' && !(s.fecha || '').startsWith(state.filterMonth)) return false;
-                if (state.filterStatus !== 'all' && s.estado !== state.filterStatus) return false;
+                const st = normalizeStatus(s.estado);
+                if (state.filterStatus !== 'all' && st !== state.filterStatus) return false;
                 const orig = normalizeOrigin(s.origen);
                 if (state.filterOrigin !== 'all' && orig !== state.filterOrigin) return false;
                 if (q) {
-                    const hay = [s.cliente, s.nombre, s.auto, s.dni, s.tmk, s.notas, s.telefono, orig].join(' ').toLowerCase();
+                    const hay = [s.cliente, s.nombre, s.auto, s.dni, s.notas, s.telefono, ORIGIN_LABELS[orig]].join(' ').toLowerCase();
                     if (!hay.includes(q)) return false;
                 }
                 return true;
-            }).sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '') || (b.createdAt || 0) - (a.createdAt || 0));
+            }).sort((a, b) => {
+                const cmp = (b.fecha || '').localeCompare(a.fecha || '') || (b.createdAt || 0) - (a.createdAt || 0);
+                return state.sortDesc ? cmp : -cmp;
+            });
         }
 
         function renderSales() {
             populateMonthFilter();
             const list = getFilteredSales();
-            const active = list.filter(s => s.estado !== 'Caída');
 
-            // KPIs
-            const points = active.reduce((a, s) => a + (Number(s.puntos) === 0.5 ? 0.5 : 1), 0);
-            const totalValor = active.reduce((a, s) => a + (Number(s.valorAuto) || 0), 0);
-            const totalSub = active.reduce((a, s) => a + getSubscriptionAmount(s), 0);
-            const totalCom = active.reduce((a, s) => a + (Number(s.comisionFinal) || 0), 0);
+            // 4 KPIs exactos (SIN Volumen de autos ni Total de suscripciones)
+            const points = list.reduce((acc, s) => acc + (Number(s.puntos) === 0.5 ? 0.5 : 1), 0);
+            const senados = list.filter(s => normalizeStatus(s.estado) === 'senado');
+            const ventas = list.filter(s => normalizeStatus(s.estado) === 'venta');
+            const comSenado = senados.reduce((acc, s) => acc + getSaleCommission(s), 0);
+            const comVenta = ventas.reduce((acc, s) => acc + getSaleCommission(s), 0);
+            const comTotal = comSenado + comVenta;
 
             document.getElementById('kpi-points').textContent = String(points).replace('.', ',');
-            document.getElementById('kpi-ops-count').textContent = `${active.length} ${active.length === 1 ? 'operación activa' : 'operaciones activas'}`;
-            document.getElementById('kpi-valor-autos').textContent = formatARS(totalValor);
-            document.getElementById('kpi-valor-avg').textContent = `Promedio: ${formatARS(active.length ? totalValor / active.length : 0)}`;
-            document.getElementById('kpi-suscripciones').textContent = formatARS(totalSub);
-            document.getElementById('kpi-comision').textContent = formatARS(totalCom, 2);
+            document.getElementById('kpi-ops-count').textContent = `${list.length} ${list.length === 1 ? 'registro' : 'registros'}`;
+            document.getElementById('kpi-senado-count').textContent = String(senados.length);
+            document.getElementById('kpi-senado-com').textContent = `Comisión est.: ${formatARS(comSenado, 2)}`;
+            document.getElementById('kpi-venta-count').textContent = String(ventas.length);
+            document.getElementById('kpi-venta-com').textContent = `Comisión: ${formatARS(comVenta, 2)}`;
+            document.getElementById('kpi-comision-total').textContent = formatARS(comTotal, 2);
+            document.getElementById('kpi-comision-breakdown').textContent = `Confirmada en Venta: ${formatARS(comVenta, 0)} · En Señado: ${formatARS(comSenado, 0)}`;
 
             const tbody = document.getElementById('sales-table-body');
             const cards = document.getElementById('sales-cards-wrap');
@@ -1510,10 +1624,18 @@
 
             tbody.innerHTML = list.map(s => {
                 const orig = normalizeOrigin(s.origen);
+                const st = normalizeStatus(s.estado);
                 const sub = getSubscriptionAmount(s);
-                const pctDisplay = s.porcentajePlan !== undefined && s.porcentajePlan !== null && s.porcentajePlan !== '' ? `${String(s.porcentajePlan).replace('.', ',')}%` : '—';
+                const hasPlan = s.porcentajePlan !== undefined && s.porcentajePlan !== null && s.porcentajePlan !== '';
+                const planStr = hasPlan ? formatPct(Number(s.porcentajePlan)) : '—';
+                const comPctStr = formatPct(Number(s.comisionPct ?? 1.1));
                 const ptsLabel = Number(s.puntos) === 0.5 ? '½' : '1';
-                const stBadge = STATUS_BADGE[s.estado] || STATUS_BADGE['Pendiente'];
+                const comVal = getSaleCommission(s);
+                const isManual = s.comisionManual !== null && s.comisionManual !== undefined && s.comisionManual !== '';
+                const formulaSub = isManual ? 'Manual' : `${comPctStr} × ${planStr}${ptsLabel === '½' ? ' × ½' : ''}`;
+                const stBadge = st === 'venta'
+                    ? 'bg-[#30D158]/18 text-[#1E8E3E] dark:text-[#30D158]'
+                    : 'bg-[#FF9F0A]/18 text-[#C97800] dark:text-[#FFD60A]';
                 const waUrl = buildWhatsAppUrl(s.telefono);
                 const name = s.cliente || s.nombre || '';
 
@@ -1522,27 +1644,30 @@
                         <td class="py-3 px-2.5 text-xs text-slate-500 dark:text-white/55 tabular-nums whitespace-nowrap">${formatShortDate(s.fecha)}</td>
                         <td class="py-3 px-2.5">
                             <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(name)}</div>
-                            ${s.dni ? `<div class="text-[11px] text-slate-400 tabular-nums">DNI ${escapeHtml(s.dni)}</div>` : ''}
+                            <div class="flex items-center gap-1.5 mt-0.5">
+                                ${s.telefono ? `<span class="text-[11px] text-slate-400 tabular-nums">${escapeHtml(s.telefono)}</span>` : ''}
+                                ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener" class="inline-flex items-center p-1 rounded-full bg-[#30D158]/15 text-[#1E8E3E] dark:text-[#30D158] hover:bg-[#30D158]/25 transition" title="Abrir WhatsApp">${ICONS.wa}</a>` : ''}
+                            </div>
                         </td>
+                        <td class="py-3 px-2.5 font-medium text-slate-800 dark:text-white/95">${escapeHtml(s.auto)}</td>
                         <td class="py-3 px-2.5">
-                            <div class="font-medium text-slate-800 dark:text-white/95">${escapeHtml(s.auto)}</div>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/[0.06] dark:bg-white/[0.1] font-medium">${escapeHtml(s.condicion || '0km')}</span>
-                        </td>
-                        <td class="py-3 px-2.5">
-                            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-black/[0.06] dark:bg-white/[0.1]">${escapeHtml(orig)}</span>
-                            ${s.tmk ? `<div class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(s.tmk)}</div>` : ''}
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-black/[0.06] dark:bg-white/[0.1]">${escapeHtml(ORIGIN_LABELS[orig])}</span>
                         </td>
                         <td class="py-3 px-2.5 text-right font-semibold tabular-nums whitespace-nowrap">${formatARS(s.valorAuto)}</td>
-                        <td class="py-3 px-2.5 text-center font-semibold tabular-nums text-[#007AFF] dark:text-[#5AC8FA]">${escapeHtml(pctDisplay)}</td>
-                        <td class="py-3 px-2.5 text-right font-semibold tabular-nums whitespace-nowrap text-[#C97800] dark:text-[#FF9F0A]">${formatARS(sub)}</td>
+                        <td class="py-3 px-2.5 text-right tabular-nums whitespace-nowrap">
+                            <div class="font-medium text-slate-700 dark:text-white/85">${formatARS(sub)}</div>
+                            <div class="text-[11px] font-semibold text-[#007AFF] dark:text-[#5AC8FA]">Plan ${escapeHtml(planStr)}</div>
+                        </td>
                         <td class="py-3 px-2.5 text-center font-bold tabular-nums">${ptsLabel}</td>
-                        <td class="py-3 px-2.5 text-right font-bold tabular-nums whitespace-nowrap text-[#1E8E3E] dark:text-[#30D158]">${formatARS(s.comisionFinal, 2)}</td>
+                        <td class="py-3 px-2.5 text-right tabular-nums whitespace-nowrap">
+                            <div class="font-bold text-[#1E8E3E] dark:text-[#30D158]">${formatARS(comVal, 2)}</div>
+                            <div class="text-[10px] text-slate-400">${escapeHtml(formulaSub)}</div>
+                        </td>
                         <td class="py-3 px-2.5 text-center">
-                            <button type="button" data-cycle-status="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${stBadge} hover:opacity-80 transition whitespace-nowrap" title="Clic para cambiar estado">${escapeHtml(s.estado || 'Pendiente')}</button>
+                            <button type="button" data-toggle-status="${escapeHtml(s.id)}" class="px-3 py-1 rounded-full text-[11px] font-bold ${stBadge} hover:opacity-80 active:scale-95 transition whitespace-nowrap" title="Clic para cambiar entre Señado y Venta">${st === 'venta' ? 'Venta' : 'Señado'}</button>
                         </td>
                         <td class="py-3 px-2.5 text-right whitespace-nowrap">
                             <div class="inline-flex items-center gap-1">
-                                ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener" class="p-1.5 rounded-lg bg-[#30D158]/15 text-[#1E8E3E] dark:text-[#30D158] hover:bg-[#30D158]/25 transition" title="WhatsApp">${ICONS.wa}</a>` : ''}
                                 <button type="button" data-edit="${escapeHtml(s.id)}" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 text-slate-500 dark:text-white/70 transition" title="Editar">${ICONS.pencil}</button>
                                 <button type="button" data-dup="${escapeHtml(s.id)}" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 text-slate-500 dark:text-white/70 transition" title="Duplicar">${ICONS.copy}</button>
                                 <button type="button" data-del="${escapeHtml(s.id)}" class="p-1.5 rounded-lg hover:bg-[#FF453A]/15 text-slate-400 hover:text-[#FF453A] transition" title="Borrar">${ICONS.trash}</button>
@@ -1554,50 +1679,61 @@
 
             cards.innerHTML = list.map(s => {
                 const orig = normalizeOrigin(s.origen);
+                const st = normalizeStatus(s.estado);
                 const sub = getSubscriptionAmount(s);
-                const pctDisplay = s.porcentajePlan !== undefined && s.porcentajePlan !== null && s.porcentajePlan !== '' ? `${String(s.porcentajePlan).replace('.', ',')}%` : '—';
-                const ptsLabel = Number(s.puntos) === 0.5 ? '½ (0,5)' : '1';
-                const stBadge = STATUS_BADGE[s.estado] || STATUS_BADGE['Pendiente'];
+                const hasPlan = s.porcentajePlan !== undefined && s.porcentajePlan !== null && s.porcentajePlan !== '';
+                const planStr = hasPlan ? formatPct(Number(s.porcentajePlan)) : '—';
+                const comPctStr = formatPct(Number(s.comisionPct ?? 1.1));
+                const ptsLabel = Number(s.puntos) === 0.5 ? '½' : '1';
+                const comVal = getSaleCommission(s);
+                const isManual = s.comisionManual !== null && s.comisionManual !== undefined && s.comisionManual !== '';
+                const formulaSub = isManual ? 'Manual' : `${comPctStr} × ${planStr}${ptsLabel === '½' ? ' × ½' : ''}`;
+                const stBadge = st === 'venta'
+                    ? 'bg-[#30D158]/18 text-[#1E8E3E] dark:text-[#30D158]'
+                    : 'bg-[#FF9F0A]/18 text-[#C97800] dark:text-[#FFD60A]';
                 const waUrl = buildWhatsAppUrl(s.telefono);
                 const name = s.cliente || s.nombre || '';
+
                 return `
-                    <article class="glass-card bg-white/80 dark:bg-white/[0.05] border border-black/[0.06] dark:border-white/[0.1] rounded-2xl p-4 space-y-3">
+                    <article class="glass-card bg-white/85 dark:bg-white/[0.05] border border-black/[0.06] dark:border-white/[0.1] rounded-2xl p-4 space-y-3">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
                                 <h4 class="font-bold text-slate-900 dark:text-white truncate">${escapeHtml(name)}</h4>
                                 <p class="text-[11px] text-slate-500 dark:text-white/50 tabular-nums">${formatShortDate(s.fecha)}${s.dni ? ` · DNI ${escapeHtml(s.dni)}` : ''}</p>
                             </div>
-                            <button type="button" data-cycle-status="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${stBadge} shrink-0">${escapeHtml(s.estado || 'Pendiente')}</button>
+                            <button type="button" data-toggle-status="${escapeHtml(s.id)}" class="px-3 py-1 rounded-full text-xs font-bold ${stBadge} shrink-0 active:scale-95 transition">${st === 'venta' ? 'Venta' : 'Señado'}</button>
                         </div>
                         <div class="flex flex-wrap items-center gap-1.5 text-xs">
                             <span class="font-semibold text-slate-800 dark:text-white/95">${escapeHtml(s.auto)}</span>
-                            <span class="px-1.5 py-0.5 rounded bg-black/[0.06] dark:bg-white/[0.1] text-[10px]">${escapeHtml(s.condicion || '0km')}</span>
-                            <span class="px-2 py-0.5 rounded-full bg-black/[0.06] dark:bg-white/[0.1] text-[10px] font-semibold">${escapeHtml(orig)}</span>
-                            <span class="px-1.5 py-0.5 rounded bg-[#007AFF]/12 text-[#007AFF] dark:text-[#5AC8FA] text-[10px] font-bold">Venta ${ptsLabel}</span>
+                            <span class="px-2 py-0.5 rounded-full bg-black/[0.06] dark:bg-white/[0.1] text-[10px] font-semibold">${escapeHtml(ORIGIN_LABELS[orig])}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-[#007AFF]/12 text-[#007AFF] dark:text-[#5AC8FA] text-[10px] font-bold">${ptsLabel} pts</span>
                         </div>
                         <div class="grid grid-cols-2 gap-2 pt-2 border-t border-black/[0.05] dark:border-white/[0.07] tabular-nums text-xs">
-                            <div><span class="text-[10px] text-slate-400 block">Valor Auto</span><b>${formatARS(s.valorAuto)}</b></div>
-                            <div><span class="text-[10px] text-slate-400 block">Plan %</span><b class="text-[#007AFF] dark:text-[#5AC8FA]">${escapeHtml(pctDisplay)}</b></div>
-                            <div><span class="text-[10px] text-slate-400 block">Suscripción ($)</span><b class="text-[#C97800] dark:text-[#FF9F0A]">${formatARS(sub)}</b></div>
-                            <div><span class="text-[10px] text-slate-400 block">Comisión</span><b class="text-[#1E8E3E] dark:text-[#30D158]">${formatARS(s.comisionFinal, 2)}</b></div>
+                            <div><span class="text-[10px] text-slate-400 block">Valor del auto</span><b>${formatARS(s.valorAuto)}</b></div>
+                            <div><span class="text-[10px] text-slate-400 block">Suscripción / Plan</span><b>${formatARS(sub)}</b> <span class="text-[#007AFF] dark:text-[#5AC8FA]">(${escapeHtml(planStr)})</span></div>
+                            <div class="col-span-2 p-2.5 rounded-xl bg-[#30D158]/10 border border-[#30D158]/25 flex items-center justify-between">
+                                <span class="text-[11px] font-medium text-slate-600 dark:text-white/75">Comisión <span class="opacity-75">(${escapeHtml(formulaSub)})</span></span>
+                                <b class="text-sm text-[#1E8E3E] dark:text-[#30D158]">${formatARS(comVal, 2)}</b>
+                            </div>
                         </div>
                         ${s.notas ? `<p class="text-[11px] text-slate-500 dark:text-white/60 bg-black/[0.03] dark:bg-white/[0.04] rounded-xl p-2">${escapeHtml(s.notas)}</p>` : ''}
                         <div class="flex items-center justify-end gap-2 pt-1">
-                            ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#30D158]/15 text-[#1E8E3E] dark:text-[#30D158]">WhatsApp</a>` : ''}
-                            <button type="button" data-edit="${escapeHtml(s.id)}" class="px-3 py-1.5 rounded-full text-xs font-medium bg-black/[0.05] dark:bg-white/[0.1]">Editar</button>
+                            ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#30D158]/15 text-[#1E8E3E] dark:text-[#30D158]">WhatsApp</a>` : ''}
+                            <button type="button" data-edit="${escapeHtml(s.id)}" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-black/[0.05] dark:bg-white/[0.1]">Editar</button>
+                            <button type="button" data-dup="${escapeHtml(s.id)}" class="px-3 py-1.5 rounded-full text-xs font-medium bg-black/[0.05] dark:bg-white/[0.1]">Duplicar</button>
                             <button type="button" data-del="${escapeHtml(s.id)}" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#FF453A]/12 text-[#FF453A]">Borrar</button>
                         </div>
                     </article>
                 `;
             }).join('');
 
-            // Bind row events
-            document.querySelectorAll('[data-cycle-status]').forEach(btn => btn.addEventListener('click', async () => {
-                const s = state.sales.find(x => x.id === btn.getAttribute('data-cycle-status'));
+            // Acciones por fila
+            document.querySelectorAll('[data-toggle-status]').forEach(btn => btn.addEventListener('click', async () => {
+                const s = state.sales.find(x => x.id === btn.getAttribute('data-toggle-status'));
                 if (!s) return;
-                const next = STATUS_LIST[(STATUS_LIST.indexOf(s.estado) + 1) % STATUS_LIST.length];
+                const next = normalizeStatus(s.estado) === 'venta' ? 'senado' : 'venta';
                 await saveSaleCloud({ ...s, estado: next, updatedAt: Date.now() });
-                showToast(`Estado: ${next}`, 'success');
+                showToast(next === 'venta' ? 'Marcado como Venta ✓' : 'Marcado como Señado', 'success');
             }));
             document.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => {
                 const s = state.sales.find(x => x.id === btn.getAttribute('data-edit'));
@@ -1614,42 +1750,48 @@
                     createdAt: Date.now(),
                     updatedAt: Date.now()
                 });
-                showToast('Venta duplicada', 'success');
+                showToast('Operación duplicada', 'success');
             }));
             document.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
                 const s = state.sales.find(x => x.id === btn.getAttribute('data-del'));
                 if (!s) return;
-                openModal('¿Eliminar venta?', `<p class="text-sm text-slate-600 dark:text-white/80">Se borrará la venta de <b>${escapeHtml(s.cliente || s.nombre)}</b> (${escapeHtml(s.auto)}).</p>`, async () => {
+                openModal('¿Eliminar operación?', `<p class="text-sm text-slate-600 dark:text-white/80">Se borrará el registro de <b>${escapeHtml(s.cliente || s.nombre)}</b> (${escapeHtml(s.auto)}).</p>`, async () => {
                     await deleteSaleCloud(s.id);
-                    showToast('Venta eliminada', 'info');
+                    showToast('Operación eliminada', 'info');
                 }, true, 'Eliminar');
             }));
         }
 
-        // Filtros
+        // Filtros y orden
         document.getElementById('filter-search')?.addEventListener('input', (e) => { state.filterSearch = e.target.value; renderSales(); });
         document.getElementById('filter-month')?.addEventListener('change', (e) => { state.filterMonth = e.target.value; renderSales(); });
         document.getElementById('filter-status')?.addEventListener('change', (e) => { state.filterStatus = e.target.value; renderSales(); });
         document.getElementById('filter-origin')?.addEventListener('change', (e) => { state.filterOrigin = e.target.value; renderSales(); });
+        document.getElementById('sort-toggle-btn')?.addEventListener('click', (e) => {
+            state.sortDesc = !state.sortDesc;
+            e.target.textContent = state.sortDesc ? 'Fecha ↓' : 'Fecha ↑';
+            renderSales();
+        });
 
-        // Exportar CSV (UTF-8 BOM + ;)
+        // Exportar CSV con UTF-8 BOM
         document.getElementById('export-csv-btn')?.addEventListener('click', () => {
             const rows = getFilteredSales();
-            if (!rows.length) { showToast('No hay ventas para exportar', 'info'); return; }
-            const headers = ['Fecha', 'Cliente', 'Telefono', 'DNI', 'Auto/Modelo', 'Condicion', 'Origen', 'Tipo', 'Puntos', 'Comparte', 'TMK', 'Valor Auto', 'Porcentaje Plan', 'Pago Suscripcion', 'Comision %', 'Comision $', 'Estado', 'Notas'];
+            if (!rows.length) { showToast('No hay operaciones para exportar', 'info'); return; }
+            const headers = ['Fecha', 'Cliente', 'Telefono', 'DNI', 'Origen', 'Auto/Modelo', 'Valor Auto', 'Pago Suscripcion', 'Porcentaje Plan', 'Mi % Comision', 'Puntos', 'Comision $', 'Estado', 'Notas'];
             const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
             const lines = [headers.join(';')];
             rows.forEach(s => {
+                const orig = ORIGIN_LABELS[normalizeOrigin(s.origen)];
+                const st = normalizeStatus(s.estado) === 'venta' ? 'Venta' : 'Señado';
                 lines.push([
-                    s.fecha, s.cliente || s.nombre, s.telefono, s.dni, s.auto, s.condicion || '0km',
-                    normalizeOrigin(s.origen), s.tipo || '1 (Completa)', String(s.puntos ?? 1).replace('.', ','),
-                    s.comparte || '', s.tmk || '',
+                    s.fecha, s.cliente || s.nombre, s.telefono, s.dni, orig, s.auto,
                     String(s.valorAuto || 0).replace('.', ','),
-                    s.porcentajePlan !== undefined && s.porcentajePlan !== '' ? `${String(s.porcentajePlan).replace('.', ',')}%` : '',
                     String(getSubscriptionAmount(s)).replace('.', ','),
-                    String(s.comisionPct ?? 1.1).replace('.', ','),
-                    String(s.comisionFinal || 0).replace('.', ','),
-                    s.estado || 'Pendiente', s.notas || ''
+                    s.porcentajePlan !== undefined && s.porcentajePlan !== '' ? `${String(s.porcentajePlan).replace('.', ',')}%` : '',
+                    `${String(s.comisionPct ?? 1.1).replace('.', ',')}%`,
+                    String(Number(s.puntos) === 0.5 ? 0.5 : 1).replace('.', ','),
+                    String(getSaleCommission(s)).replace('.', ','),
+                    st, s.notas || ''
                 ].map(cell).join(';'));
             });
             const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
@@ -1660,7 +1802,7 @@
             showToast('CSV exportado para Excel', 'success');
         });
 
-        // 9. MODALES SUPERIORES (NUBE, DÓLAR, CLIMA, NOMBRE, FONDOS)
+        // 9. MODALES SUPERIORES (NUBE iCLOUD, DÓLAR, CLIMA, NOMBRE, FONDOS)
         const modal = document.getElementById('custom-modal');
         const modalTitle = document.getElementById('modal-title');
         const modalBody = document.getElementById('modal-body');
@@ -1690,61 +1832,124 @@
 
         document.getElementById('cloud-sync-btn')?.addEventListener('click', () => {
             const magicUrl = `${window.location.origin}${window.location.pathname}?sync=${encodeURIComponent(state.syncCode)}`;
-            openModal('Nube Activa · Firestore', `
+            openModal('Nube · Firestore', `
                 <div class="space-y-3 text-xs">
                     <div class="p-3 rounded-2xl bg-[#007AFF]/10 border border-[#007AFF]/25 flex items-center justify-between gap-2">
                         <div>
-                            <p class="font-bold text-slate-900 dark:text-white">Proyecto: mi-inicio-8b90f</p>
+                            <p class="font-bold text-slate-900 dark:text-white">Proyecto: ${escapeHtml(activeConfig.projectId)}</p>
                             <p class="text-slate-500 dark:text-white/60">workspaces/<b>${escapeHtml(state.syncCode)}</b></p>
                         </div>
-                        <span class="px-2 py-0.5 rounded-full font-bold ${lastCloudError ? 'bg-[#FF453A]/20 text-[#FF453A]' : 'bg-[#30D158]/20 text-[#30D158]'}">${lastCloudError ? 'ERROR' : 'OK'}</span>
+                        <span class="px-2 py-0.5 rounded-full font-bold ${lastCloudError ? 'bg-[#FF9F0A]/20 text-[#C97800]' : 'bg-[#30D158]/20 text-[#30D158]'}">${lastCloudError ? 'LOCAL' : 'ACTIVA'}</span>
                     </div>
                     <div>
-                        <label class="block font-semibold mb-1">Código de sincronización (PC ↔ Celular)</label>
+                        <label class="block font-semibold mb-1">Sync Code (PC ↔ Celular)</label>
                         <div class="flex gap-2">
                             <input id="m-sync-code" type="text" value="${escapeHtml(state.syncCode)}" class="w-full bg-black/[0.05] dark:bg-white/[0.08] rounded-xl px-3 py-2 font-mono text-sm focus:outline-none">
-                            <button type="button" id="m-copy-link" class="px-3.5 py-2 rounded-xl bg-[#007AFF] text-white font-semibold shrink-0">Copiar ?sync=</button>
+                            <button type="button" id="m-copy-link" class="px-3.5 py-2 rounded-xl bg-[#007AFF] text-white font-semibold shrink-0">Copiar Link Mágico</button>
                         </div>
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-1">firebaseConfig personalizada (opcional JSON)</label>
+                        <textarea id="m-fb-config" rows="3" placeholder='{"apiKey":"...","projectId":"..."}' class="w-full bg-black/[0.05] dark:bg-white/[0.08] rounded-xl px-3 py-2 font-mono text-[11px] focus:outline-none"></textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="m-export-json" class="py-2 rounded-xl bg-black/[0.06] dark:bg-white/[0.1] font-semibold">Exportar Respaldo JSON</button>
+                        <label class="cursor-pointer py-2 rounded-xl bg-black/[0.06] dark:bg-white/[0.1] font-semibold text-center">
+                            Importar JSON
+                            <input id="m-import-json" type="file" accept=".json" class="hidden">
+                        </label>
                     </div>
                     <button type="button" id="m-dl-html" class="w-full py-2.5 rounded-xl bg-[#30D158]/15 text-[#1E8E3E] dark:text-[#30D158] font-semibold">Descargar archivo index.html listo para usar</button>
                 </div>
             `, () => {
+                const rawCfg = document.getElementById('m-fb-config').value.trim();
+                if (rawCfg) {
+                    try {
+                        const parsed = JSON.parse(rawCfg);
+                        if (parsed.apiKey && parsed.projectId) {
+                            localStorage.setItem(CUSTOM_FB_KEY, JSON.stringify(parsed));
+                            showToast('Configuración guardada. Recargando...', 'success');
+                            setTimeout(() => location.reload(), 600);
+                            return;
+                        }
+                    } catch { showToast('JSON inválido', 'error'); }
+                }
                 const next = sanitizeSyncCode(document.getElementById('m-sync-code').value);
                 if (next !== state.syncCode) subscribeWorkspace(next);
-            }, true, 'Cambiar Código');
-            document.getElementById('m-copy-link')?.addEventListener('click', () => copyText(magicUrl, 'Link ?sync= copiado'));
+            }, true, 'Guardar Cambios');
+
+            document.getElementById('m-copy-link')?.addEventListener('click', () => copyText(magicUrl, 'Link mágico copiado'));
+            document.getElementById('m-export-json')?.addEventListener('click', () => {
+                const payload = { prefs: JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'), sales: state.sales, exportedAt: new Date().toISOString() };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a'); a.href = url; a.download = `respaldo-ventas-${todayISO()}.json`; a.click();
+                URL.revokeObjectURL(url);
+                showToast('Respaldo JSON exportado', 'success');
+            });
+            document.getElementById('m-import-json')?.addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const r = new FileReader();
+                r.onload = async (ev) => {
+                    try {
+                        const data = JSON.parse(ev.target.result);
+                        if (Array.isArray(data.sales)) {
+                            for (const s of data.sales) {
+                                if (s && s.id) await saveSaleCloud(s);
+                            }
+                            showToast(`${data.sales.length} operaciones importadas`, 'success');
+                        }
+                    } catch { showToast('Archivo JSON inválido', 'error'); }
+                };
+                r.readAsText(file);
+            });
             document.getElementById('m-dl-html')?.addEventListener('click', () => {
                 const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url; a.download = 'index.html'; a.click();
+                const a = document.createElement('a'); a.href = url; a.download = 'index.html'; a.click();
                 URL.revokeObjectURL(url);
                 showToast('index.html descargado', 'success');
             });
         });
 
         document.getElementById('dolar-btn')?.addEventListener('click', () => {
-            const rows = (state.dolarData || []).filter(d => ['oficial', 'blue', 'bolsa', 'tarjeta'].includes(d.casa)).map(d => `
+            const items = (state.dolarData || []).filter(d => ['oficial', 'blue', 'bolsa', 'tarjeta', 'contadoconliqui'].includes(d.casa));
+            const rows = items.map(d => `
                 <div class="flex items-center justify-between p-2.5 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] text-xs tabular-nums">
-                    <span class="font-semibold capitalize">${escapeHtml(d.nombre)}</span>
+                    <span class="font-semibold">${escapeHtml(d.nombre)}</span>
                     <span>Compra: <b>$${d.compra}</b> · Venta: <b class="text-[#30D158]">$${d.venta}</b></span>
                 </div>
-            `).join('') || '<p class="text-xs text-slate-400">Sin datos ahora.</p>';
-            const blueRate = (state.dolarData.find(d => d.casa === 'blue') || {}).venta || 1;
+            `).join('') || '<p class="text-xs text-slate-400">Cotizaciones no disponibles en este momento.</p>';
+            const options = items.map(d => `<option value="${d.venta}" ${d.casa === 'blue' ? 'selected' : ''}>${escapeHtml(d.nombre)} ($${d.venta})</option>`).join('');
+
             openModal('Cotización Dólar y Conversor', `
                 <div class="space-y-2">${rows}</div>
                 <div class="pt-3 border-t border-black/10 dark:border-white/10 space-y-2">
-                    <p class="text-xs font-semibold">Conversor rápido al Blue ($${blueRate})</p>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold">Conversor ARS ↔ USD</span>
+                        <select id="conv-rate-sel" class="bg-black/[0.05] dark:bg-[#2C2C2E] rounded-lg px-2 py-1 text-xs font-medium focus:outline-none">${options}</select>
+                    </div>
                     <div class="grid grid-cols-2 gap-2">
                         <input id="conv-usd" type="number" step="any" placeholder="USD" class="bg-black/[0.05] dark:bg-white/[0.08] rounded-xl px-3 py-2 text-sm tabular-nums focus:outline-none">
                         <input id="conv-ars" type="number" step="any" placeholder="ARS ($)" class="bg-black/[0.05] dark:bg-white/[0.08] rounded-xl px-3 py-2 text-sm tabular-nums focus:outline-none">
                     </div>
+                    <div class="flex gap-2">
+                        <button type="button" id="conv-copy-usd" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-black/[0.06] dark:bg-white/[0.1]">Copiar USD</button>
+                        <button type="button" id="conv-copy-ars" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-[#007AFF] text-white">Copiar ARS</button>
+                    </div>
                 </div>
             `, () => {}, false);
+
+            const sel = document.getElementById('conv-rate-sel');
             const uEl = document.getElementById('conv-usd');
             const aEl = document.getElementById('conv-ars');
-            uEl?.addEventListener('input', () => { aEl.value = uEl.value ? (Number(uEl.value) * blueRate).toFixed(2) : ''; });
-            aEl?.addEventListener('input', () => { uEl.value = aEl.value ? (Number(aEl.value) / blueRate).toFixed(2) : ''; });
+            const rate = () => Number(sel?.value) || 1;
+            uEl?.addEventListener('input', () => { aEl.value = uEl.value ? (Number(uEl.value) * rate()).toFixed(2) : ''; });
+            aEl?.addEventListener('input', () => { uEl.value = aEl.value ? (Number(aEl.value) / rate()).toFixed(2) : ''; });
+            sel?.addEventListener('change', () => { if (uEl.value) aEl.value = (Number(uEl.value) * rate()).toFixed(2); });
+            document.getElementById('conv-copy-usd')?.addEventListener('click', () => { if (uEl.value) copyText(`USD ${uEl.value}`); });
+            document.getElementById('conv-copy-ars')?.addEventListener('click', () => { if (aEl.value) copyText(formatARS(Number(aEl.value), 2)); });
         });
 
         document.getElementById('weather-btn')?.addEventListener('click', () => {
@@ -1755,56 +1960,56 @@
         });
 
         document.getElementById('edit-name-btn')?.addEventListener('click', () => {
-            openModal('¿Cómo te llamás?', `<input id="m-name" type="text" value="${escapeHtml(state.userName)}" class="w-full bg-black/[0.05] dark:bg-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">`, () => {
+            openModal('¿Cómo te llamás?', `<input id="m-name" type="text" value="${escapeHtml(state.name)}" class="w-full bg-black/[0.05] dark:bg-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">`, () => {
                 const v = document.getElementById('m-name').value.trim();
-                if (v) { state.userName = v; applyAppearance(); savePrefsCloud(); }
+                if (v) { state.name = v; applyAppearance(); savePrefsCloud(); }
             });
         });
 
         function openWallpaperModal() {
-            const wp = state.wallpaper || { type: 'default', dim: 48, blur: true };
             const presets = WALLPAPER_PRESETS.map(p => {
                 const st = p.type === 'image' ? `background-image:url('${p.preview}');background-size:cover;background-position:center;` : `background:${p.preview};`;
                 return `<button type="button" data-wp-id="${p.id}" class="wp-btn relative h-14 rounded-xl overflow-hidden border border-white/20 flex items-end p-1.5 text-left" style="${st}"><div class="absolute inset-0 bg-black/30"></div><span class="relative z-10 text-[10px] font-semibold text-white">${p.name}</span></button>`;
             }).join('');
-            const accents = ACCENT_COLORS.map(c => `<button type="button" data-accent="${c}" class="accent-pick w-7 h-7 rounded-full border-2 ${state.accentColor === c ? 'border-white scale-110' : 'border-transparent'} transition" style="background:${c}"></button>`).join('');
+            const accents = ACCENT_COLORS.map(c => `<button type="button" data-accent="${c}" class="accent-pick w-7 h-7 rounded-full border-2 ${state.accent === c ? 'border-white scale-110' : 'border-transparent'} transition" style="background:${c}"></button>`).join('');
             openModal('Fondos y Tema', `
                 <div class="space-y-3">
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${presets}</div>
                     <input id="m-wp-url" type="url" placeholder="O pegá URL de imagen..." class="w-full bg-black/[0.05] dark:bg-white/[0.08] rounded-xl px-3 py-2 text-xs focus:outline-none">
                     <input id="m-wp-file" type="file" accept="image/*" class="w-full text-xs text-slate-500">
                     <div class="flex items-center gap-3">
-                        <label class="flex-1 text-xs">Oscuridad (<span id="m-wp-dim-lbl">${wp.dim ?? 48}%</span>)
-                            <input id="m-wp-dim" type="range" min="10" max="85" value="${wp.dim ?? 48}" class="w-full accent-[#007AFF]">
+                        <label class="flex-1 text-xs">Oscuridad (<span id="m-wp-dim-lbl">${state.wallpaperDarkness}%</span>)
+                            <input id="m-wp-dim" type="range" min="10" max="85" value="${state.wallpaperDarkness}" class="w-full accent-[#007AFF]">
                         </label>
-                        <label class="flex items-center gap-1.5 text-xs"><input id="m-wp-blur" type="checkbox" ${wp.blur !== false ? 'checked' : ''}>Blur</label>
+                        <label class="flex items-center gap-1.5 text-xs"><input id="m-wp-blur" type="checkbox" ${state.wallpaperBlur ? 'checked' : ''}>Blur</label>
                     </div>
                     <div class="flex items-center gap-2 pt-1"><span class="text-xs font-medium">Acento:</span>${accents}</div>
                 </div>
             `, () => {
                 const url = document.getElementById('m-wp-url').value.trim();
-                const dim = parseInt(document.getElementById('m-wp-dim').value, 10);
-                const blur = document.getElementById('m-wp-blur').checked;
-                if (url) state.wallpaper = { type: 'image', value: url, dim, blur };
-                else state.wallpaper = { ...state.wallpaper, dim, blur };
+                state.wallpaperDarkness = parseInt(document.getElementById('m-wp-dim').value, 10);
+                state.wallpaperBlur = document.getElementById('m-wp-blur').checked;
+                if (url) state.wallpaper = { type: 'image', value: url };
                 applyWallpaper(); savePrefsCloud();
             });
             document.querySelectorAll('.wp-btn').forEach(b => b.addEventListener('click', () => {
                 const p = WALLPAPER_PRESETS.find(x => x.id === b.getAttribute('data-wp-id'));
                 if (!p) return;
-                state.wallpaper = { type: p.type, value: p.value || '', dim: parseInt(document.getElementById('m-wp-dim').value, 10), blur: document.getElementById('m-wp-blur').checked };
+                state.wallpaper = { type: p.type, value: p.value || '' };
                 applyWallpaper(); savePrefsCloud();
             }));
             document.querySelectorAll('.accent-pick').forEach(b => b.addEventListener('click', () => {
-                state.accentColor = b.getAttribute('data-accent');
+                state.accent = b.getAttribute('data-accent');
                 applyAppearance(); savePrefsCloud();
             }));
             document.getElementById('m-wp-dim')?.addEventListener('input', (e) => {
-                document.getElementById('m-wp-dim-lbl').textContent = `${e.target.value}%`;
-                state.wallpaper.dim = parseInt(e.target.value, 10); applyWallpaper();
+                state.wallpaperDarkness = parseInt(e.target.value, 10);
+                document.getElementById('m-wp-dim-lbl').textContent = `${state.wallpaperDarkness}%`;
+                applyWallpaper();
             });
             document.getElementById('m-wp-blur')?.addEventListener('change', (e) => {
-                state.wallpaper.blur = e.target.checked; applyWallpaper();
+                state.wallpaperBlur = e.target.checked;
+                applyWallpaper();
             });
             document.getElementById('m-wp-file')?.addEventListener('change', (e) => {
                 const f = e.target.files?.[0];
@@ -1814,10 +2019,10 @@
                     const img = new Image();
                     img.onload = () => {
                         const c = document.createElement('canvas');
-                        const s = Math.min(1, 1600 / img.width, 1600 / img.height);
+                        const s = Math.min(1, 1440 / img.width, 1440 / img.height);
                         c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
                         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-                        state.wallpaper = { type: 'image', value: c.toDataURL('image/jpeg', 0.72), dim: parseInt(document.getElementById('m-wp-dim').value, 10), blur: document.getElementById('m-wp-blur').checked };
+                        state.wallpaper = { type: 'image', value: c.toDataURL('image/jpeg', 0.72) };
                         applyWallpaper(); savePrefsCloud();
                     };
                     img.src = ev.target.result;
@@ -1834,9 +2039,9 @@
         document.getElementById('zen-toggle-mobile')?.addEventListener('click', toggleZen);
         document.getElementById('wallpaper-btn')?.addEventListener('click', openWallpaperModal);
         document.getElementById('wallpaper-btn-mobile')?.addEventListener('click', openWallpaperModal);
-        document.getElementById('clock-container')?.addEventListener('click', () => { state.use24h = !state.use24h; updateClock(); savePrefsCloud(); });
+        document.getElementById('clock-container')?.addEventListener('click', () => { state.clock24h = !state.clock24h; updateClock(); savePrefsCloud(); });
 
-        // 10. PUENTE CELU ↔ PC (AIRDROP) CON CHUNKING < 650 KB
+        // 10. PUENTE CELU ↔ PC (AIRDROP) CON CHUNKS EN SUBCOLECCIÓN
         function updateBridgeBadge() {
             const b = document.getElementById('bridge-count-badge');
             if (!b) return;
@@ -1890,25 +2095,28 @@
                     setBridgeProgress(true, `Subiendo ${file.name}...`, 10);
                     const dataUrl = await readFileDataUrl(file);
                     const isImg = file.type.startsWith('image/');
-                    const id = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
                     const thumbData = isImg ? await makeThumb(dataUrl) : '';
-                    let totalChunks = 0, inlineData = '';
-                    if (dataUrl.length <= BRIDGE_CHUNK_SIZE) {
-                        inlineData = dataUrl;
-                    } else {
-                        totalChunks = Math.ceil(dataUrl.length / BRIDGE_CHUNK_SIZE);
-                        for (let i = 0; i < totalChunks; i++) {
-                            const slice = dataUrl.slice(i * BRIDGE_CHUNK_SIZE, (i + 1) * BRIDGE_CHUNK_SIZE);
-                            await setDoc(doc(db, 'workspaces', state.syncCode, 'bridgeChunks', `c_${id}_${i}`), { itemId: id, index: i, data: slice });
-                            setBridgeProgress(true, `Subiendo ${file.name} (${i + 1}/${totalChunks})...`, ((i + 1) / totalChunks) * 90);
-                        }
-                    }
-                    await setDoc(doc(db, 'workspaces', state.syncCode, 'bridge', id), {
+                    const totalChunks = Math.ceil(dataUrl.length / BRIDGE_CHUNK_SIZE);
+
+                    const itemRef = await addDoc(collection(db, 'workspaces', state.syncCode, 'bridge'), {
                         type: isImg ? 'photo' : 'file',
-                        fileName: file.name, mimeType: file.type || 'application/octet-stream',
-                        fileSize: file.size || 0, totalChunks, inlineData, thumbData,
-                        device: currentDeviceLabel, createdAt: Date.now()
+                        fileName: file.name,
+                        mimeType: file.type || 'application/octet-stream',
+                        fileSize: file.size || 0,
+                        totalChunks,
+                        thumbData,
+                        device: currentDeviceLabel,
+                        createdAt: Date.now()
                     });
+
+                    for (let i = 0; i < totalChunks; i++) {
+                        const slice = dataUrl.slice(i * BRIDGE_CHUNK_SIZE, (i + 1) * BRIDGE_CHUNK_SIZE);
+                        await setDoc(doc(db, 'workspaces', state.syncCode, 'bridge', itemRef.id, 'chunks', String(i)), {
+                            index: i,
+                            data: slice
+                        });
+                        setBridgeProgress(true, `Subiendo ${file.name} (${i + 1}/${totalChunks})...`, ((i + 1) / totalChunks) * 95);
+                    }
                     setBridgeProgress(true, `¡${file.name} enviado!`, 100);
                 } catch (err) {
                     console.error(err);
@@ -1918,24 +2126,18 @@
             setTimeout(() => setBridgeProgress(false), 900);
         }
         async function reconstructBridgeUrl(item) {
-            if (item.inlineData) return item.inlineData;
+            const snap = await getDocs(query(collection(db, 'workspaces', state.syncCode, 'bridge', item.id, 'chunks'), orderBy('index', 'asc')));
             const parts = [];
-            for (let i = 0; i < item.totalChunks; i++) {
-                setBridgeProgress(true, `Descargando (${i + 1}/${item.totalChunks})...`, ((i + 1) / item.totalChunks) * 95);
-                const snap = await getDoc(doc(db, 'workspaces', state.syncCode, 'bridgeChunks', `c_${item.id}_${i}`));
-                if (!snap.exists()) throw new Error('Chunk faltante');
-                parts.push(snap.data().data || '');
-            }
-            setBridgeProgress(false);
+            snap.forEach(d => parts.push(d.data().data || ''));
             return parts.join('');
         }
         async function deleteBridgeItem(id) {
             if (!db) return;
-            const item = bridgeItems.find(x => x.id === id);
-            if (item?.totalChunks > 0) {
-                for (let i = 0; i < item.totalChunks; i++) {
-                    await deleteDoc(doc(db, 'workspaces', state.syncCode, 'bridgeChunks', `c_${id}_${i}`));
-                }
+            const chunksSnap = await getDocs(collection(db, 'workspaces', state.syncCode, 'bridge', id, 'chunks'));
+            if (!chunksSnap.empty) {
+                const batch = writeBatch(db);
+                chunksSnap.forEach(d => batch.delete(d.ref));
+                await batch.commit();
             }
             await deleteDoc(doc(db, 'workspaces', state.syncCode, 'bridge', id));
         }
@@ -1953,7 +2155,7 @@
                 if (item.type === 'text') {
                     return `<div class="p-3.5 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] flex items-center justify-between gap-3"><div class="min-w-0 flex-1"><div class="text-[10px] text-slate-400 mb-0.5">${dev} · ${t}</div><p class="text-sm break-words select-all">${escapeHtml(item.text)}</p></div><div class="flex gap-1.5 shrink-0"><button data-b-copy="${item.id}" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#007AFF] text-white">Copiar</button><button data-b-del="${item.id}" class="p-1.5 rounded-full bg-black/5 dark:bg-white/10 text-[#FF453A]">✕</button></div></div>`;
                 }
-                const prev = item.type === 'photo' ? (item.thumbData || item.inlineData || '') : '';
+                const prev = item.type === 'photo' ? (item.thumbData || '') : '';
                 return `<div class="p-3.5 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0">${prev ? `<img data-b-lb="${item.id}" src="${prev}" class="w-12 h-12 rounded-xl object-cover cursor-pointer shrink-0">` : `<div class="w-12 h-12 rounded-xl bg-[#FF453A]/15 text-[#FF453A] flex items-center justify-center font-bold text-xs shrink-0">PDF</div>`}<div class="min-w-0"><div class="text-[10px] text-slate-400">${dev} · ${t} · ${formatBytes(item.fileSize)}</div><p class="text-sm font-semibold truncate">${escapeHtml(item.fileName)}</p></div></div><div class="flex gap-1.5 shrink-0"><button data-b-open="${item.id}" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-black/10 dark:bg-white/15">Abrir</button><button data-b-dl="${item.id}" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#007AFF] text-white">Descargar</button><button data-b-del="${item.id}" class="p-1.5 rounded-full bg-black/5 dark:bg-white/10 text-[#FF453A]">✕</button></div></div>`;
             }).join('');
 
@@ -2010,7 +2212,7 @@
             b.className = 'bridge-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-white/20 text-slate-900 dark:text-white shadow-sm transition shrink-0';
             renderBridgeFeed();
         }));
-        ['bridge-file-input', 'bridge-camera-input', 'bridge-attach-bottom'].forEach(id => {
+        ['bridge-file-input', 'bridge-gallery-input', 'bridge-camera-input', 'bridge-attach-bottom'].forEach(id => {
             document.getElementById(id)?.addEventListener('change', async (e) => {
                 if (e.target.files?.length) { await uploadBridgeFiles(e.target.files); e.target.value = ''; }
             });
@@ -2021,8 +2223,9 @@
             const v = inp.value.trim();
             if (!v || !db) return;
             inp.value = '';
-            const id = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-            await setDoc(doc(db, 'workspaces', state.syncCode, 'bridge', id), { type: 'text', text: v, device: currentDeviceLabel, createdAt: Date.now() });
+            await addDoc(collection(db, 'workspaces', state.syncCode, 'bridge'), {
+                type: 'text', text: v, device: currentDeviceLabel, createdAt: Date.now()
+            });
         });
         document.getElementById('bridge-clear-all-btn')?.addEventListener('click', async () => {
             const lbl = document.getElementById('bridge-clear-all-label');
@@ -2061,6 +2264,8 @@
             }
         });
         window.addEventListener('paste', async e => {
+            const tag = document.activeElement?.tagName?.toLowerCase() || '';
+            if ((tag === 'input' || tag === 'textarea') && bridgeModal.classList.contains('hidden')) return;
             if (e.clipboardData?.files?.length) { openBridge(); await uploadBridgeFiles(e.clipboardData.files); }
         });
 
